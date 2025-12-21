@@ -1,7 +1,9 @@
 package com.ssafy.lasttable.core.navigation
 
+import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -19,7 +21,7 @@ fun AppNavHost(
     NavHost(
         navController = navController,
         startDestination = Routes.HOME,
-        modifier = modifier
+        modifier = modifier.background(Color.White)
     ) {
         composable(Routes.HOME) { HomeScreen() }
         composable(Routes.RESERVATION) { ReservationScreen() }

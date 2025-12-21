@@ -1,6 +1,7 @@
 package com.ssafy.lasttable.core.navigation
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.ssafy.lasttable.ui.theme.Gray
+import com.ssafy.lasttable.ui.theme.DarkGray
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 @Composable
@@ -32,7 +33,10 @@ fun BottomNavigationBar(navController: NavController) {
     val bottomNavItemsWithIcon = getBottomNavItems()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
-    Box(contentAlignment = Alignment.BottomCenter) {
+    Box(
+        modifier = Modifier.background(Color.White),
+        contentAlignment = Alignment.BottomCenter
+    ) {
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -69,13 +73,13 @@ fun BottomNavigationBar(navController: NavController) {
                                 contentDescription = item.label,
                                 modifier = Modifier.size(24.dp),
                                 colorFilter = ColorFilter.tint(
-                                    if (isSelected) MainBrown else Gray
+                                    if (isSelected) MainBrown else DarkGray
                                 )
                             )
                             Text(
                                 text = item.label,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = if (isSelected) MainBrown else Gray
+                                color = if (isSelected) MainBrown else DarkGray
                             )
                         }
                     }

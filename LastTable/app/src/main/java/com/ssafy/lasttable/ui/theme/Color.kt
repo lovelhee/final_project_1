@@ -12,4 +12,5 @@ val Pink40 = Color(0xFF7D5260)
 
 // LastTable 커스텀 색상
 val MainBrown = Color(0xFF624234)
-val Gray = Color(0xFF484C52)
+val DarkGray = Color(0xFF484C52)
+val LightGray = Color(0xFFF8F8F8)

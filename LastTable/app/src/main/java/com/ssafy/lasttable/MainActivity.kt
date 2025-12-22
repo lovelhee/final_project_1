@@ -18,6 +18,10 @@ import com.ssafy.lasttable.core.navigation.Routes
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val jwt = getSharedPreferences("auth", MODE_PRIVATE).getString("jwt", null)
+        android.util.Log.d("AUTH", "jwt=$jwt")
+
         setContent {
             MaterialTheme {
                 AppRoot()

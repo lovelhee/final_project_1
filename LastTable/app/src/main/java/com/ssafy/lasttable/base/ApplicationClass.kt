@@ -15,6 +15,7 @@ class ApplicationClass : Application() {
         const val SERVER_URL = "http://192.168.32.98:9987/"
 
         const val SELECTION_IMG_URL = "${SERVER_URL}images/selection/"
+        const val MENU_IMG_URL = "${SERVER_URL}images/menu/"
 
         lateinit var retrofit: Retrofit
 

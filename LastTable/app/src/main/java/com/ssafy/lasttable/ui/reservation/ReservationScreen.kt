@@ -167,7 +167,6 @@ fun ReservationScreen(navController: NavController) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 16.dp)
-                            .heightIn(min = 400.dp) // 단품 항목이 적어도 탭 전환이 잘 되도록 최소 높이 설정
                     ) {
                         Text(
                             text = title,
@@ -190,6 +189,9 @@ fun ReservationScreen(navController: NavController) {
                                 )
                             }
                         }
+
+                        MySpacer(32.dp)
+
                     }
                 }
             }

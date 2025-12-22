@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
@@ -27,7 +28,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.ReserveBottomBar
 import com.ssafy.lasttable.ui.theme.MainBrown
@@ -80,14 +83,18 @@ fun MenuDetailScreen(menuId: Long) {
 
             item {
                 MySpacer(20.dp)
-                Image(
-                    painter = painterResource(R.drawable.sample3),
+
+                AsyncImage(
+                    model = "${ApplicationClass.MENU_IMG_URL}${menu.img}",
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1.0f)
+                        .aspectRatio(1.0f),
+                    placeholder = painterResource(R.drawable.sample2),
+                    error = painterResource(R.drawable.sample2)
                 )
+
             }
 
             item {

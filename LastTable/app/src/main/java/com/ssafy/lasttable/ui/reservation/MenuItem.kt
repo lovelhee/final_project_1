@@ -1,6 +1,5 @@
 package com.ssafy.lasttable.ui.reservation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,7 +17,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.ui.components.CircleTextBox
 import com.ssafy.lasttable.ui.theme.MainBrown
@@ -36,11 +37,13 @@ fun MenuItem(
             .clickable { onItemClick(menu.menuId) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            painter = painterResource(R.drawable.sample2),
+        AsyncImage(
+            model = "${ApplicationClass.MENU_IMG_URL}${menu.img}",
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.size(80.dp)
+            modifier = Modifier.size(80.dp),
+            placeholder = painterResource(R.drawable.sample2),
+            error = painterResource(R.drawable.sample2)
         )
 
         Column(

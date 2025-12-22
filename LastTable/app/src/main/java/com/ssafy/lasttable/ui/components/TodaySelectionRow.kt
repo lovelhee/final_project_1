@@ -42,10 +42,8 @@ fun TodaySelectionRow(list: List<ChefSelection>) {
                     modifier = Modifier.padding(end = 18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    val imageUrl = "${ApplicationClass.SELECTION_IMG_URL}${it.img}"
-
                     AsyncImage(
-                        model = imageUrl,
+                        model = "${ApplicationClass.SELECTION_IMG_URL}${it.img}",
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

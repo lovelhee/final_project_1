@@ -33,6 +33,7 @@ android {
     }
     kotlinOptions {
         jvmTarget = "11"
+//        freeCompilerArgs += listOf("-Xuse-k1")
     }
     buildFeatures {
         compose = true
@@ -63,5 +64,8 @@ dependencies {
     // 정히가 넣은 거
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("androidx.browser:browser:1.8.0")
 
 }

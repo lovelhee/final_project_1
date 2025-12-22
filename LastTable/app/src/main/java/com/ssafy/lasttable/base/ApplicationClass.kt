@@ -14,9 +14,7 @@ class ApplicationClass : Application() {
     companion object {
         const val SERVER_URL = "http://192.168.32.98:9987/"
 
-//        const val MENU_IMGS_URL = "${SERVER_URL}imgs/menu/"
-//        const val IMGS_URL = "${SERVER_URL}imgs/"
-//        const val GRADE_URL = "${SERVER_URL}imgs/grade/"
+        const val SELECTION_IMG_URL = "${SERVER_URL}images/selection/"
 
         lateinit var retrofit: Retrofit
 

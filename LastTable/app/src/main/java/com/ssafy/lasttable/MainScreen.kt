@@ -7,10 +7,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.ssafy.lasttable.navigation.BottomNavigationBar
 import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.chatbot.ChatbotScreen
@@ -36,7 +38,7 @@ fun MainScreen() {
             TopBar(navController)
         },
         bottomBar = {
-            if (currentRoute !in hideBottomNavRoutes) {
+            if (currentRoute !in hideBottomNavRoutes && currentRoute?.contains(Routes.MENU_DETAIL) != true) {
                 BottomNavigationBar(navController)
             }
         }
@@ -57,7 +59,17 @@ fun AppNavHost(
     ) {
         composable(Routes.HOME) { HomeScreen() }
         composable(Routes.RESERVATION) { ReservationScreen(navController) }
-        composable(Routes.MENU_DETAIL) { MenuDetailScreen() }
+        composable(
+            route = Routes.MENU_DETAIL + "/{menuId}",
+            arguments = listOf(navArgument("menuId") {
+                type = NavType.LongType
+            })
+        ) { backStackEntry ->
+            val menuId = backStackEntry.arguments?.getLong("menuId") // 메뉴 ID를 backStack에서 가져옴
+            if (menuId != null) {
+                MenuDetailScreen(menuId = menuId)
+            }
+        }
         composable(Routes.LAST_TABLE) { LastTableScreen() }
         composable(Routes.CHATBOT) { ChatbotScreen() }
         composable(Routes.MY) { MyScreen() }

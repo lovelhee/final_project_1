@@ -22,11 +22,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.R
-import com.ssafy.lasttable.data.remote.model.ChefSelectionItem
+import com.ssafy.lasttable.data.remote.model.ChefSelection
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 @Composable
-fun TodaySelectionRow(list: List<ChefSelectionItem>) {
+fun TodaySelectionRow(list: List<ChefSelection>) {
     LazyRow(
         modifier = Modifier.padding(horizontal = 18.dp)
     ) {

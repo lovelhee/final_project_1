@@ -3,7 +3,7 @@ package com.ssafy.lasttable.ui.home
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ssafy.lasttable.data.remote.model.ChefSelectionItem
+import com.ssafy.lasttable.data.remote.model.ChefSelection
 import com.ssafy.lasttable.data.repository.MenuRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,8 +15,8 @@ private const val TAG = "HomeViewModel_싸피"
 class HomeViewModel(
     private val repository: MenuRepository = MenuRepository()
 ) : ViewModel() {
-    private val _selectionList = MutableStateFlow<List<ChefSelectionItem>>(emptyList())
-    val selectionList: StateFlow<List<ChefSelectionItem>> = _selectionList.asStateFlow()
+    private val _selectionList = MutableStateFlow<List<ChefSelection>>(emptyList())
+    val selectionList: StateFlow<List<ChefSelection>> = _selectionList.asStateFlow()
 
     fun getSelectionList() {
         viewModelScope.launch {

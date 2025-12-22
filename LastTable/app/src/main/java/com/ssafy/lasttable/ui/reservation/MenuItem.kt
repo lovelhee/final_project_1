@@ -19,17 +19,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.ui.components.CircleTextBox
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 
 @Composable
-fun MenuItem(onItemClick: () -> Unit) {
+fun MenuItem(
+    menu: Menu,
+    onItemClick: (menuId: Long) -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 20.dp)
-            .clickable { onItemClick() },
+            .clickable { onItemClick(menu.menuId) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
@@ -44,7 +48,7 @@ fun MenuItem(onItemClick: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "런치 코스 A",
+                text = menu.name,
                 style = TextStyle(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -53,11 +57,11 @@ fun MenuItem(onItemClick: () -> Unit) {
             )
 
             Text(
-                text = "다양한 부위를 한 번에 즐길 수 있는 시그니처 코스",
+                text = menu.description,
                 style = TextStyle(fontSize = 12.sp, color = MainBrown)
             )
 
-            CircleTextBox("오늘의 셰프 셀렉션 니기리 7pcs")
+            CircleTextBox(menu.sushiPieces)
         }
 
     }

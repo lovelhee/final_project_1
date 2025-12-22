@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.R
@@ -64,16 +63,21 @@ fun HomeScreen() {
                 Text(
                     text = "오늘의 셰프 셀렉션",
                     style = TextStyle(
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
                         color = MainBrown
                     ),
-                    modifier = Modifier.padding(vertical = 18.dp, horizontal = 30.dp)
+                    modifier = Modifier.padding(vertical = 18.dp, horizontal = 24.dp)
                 )
 
-                val dummyList = List(10) {
-                    R.drawable.img_sample to "연어 오토로 ${it + 1}"
-                }
+                val dummyList = listOf(
+                    R.drawable.sample1 to "코리락쿠마",
+                    R.drawable.sample3 to "광어 엔가와",
+                    R.drawable.sample1 to "코리락쿠마",
+                    R.drawable.sample3 to "광어 엔가와",
+                    R.drawable.sample1 to "코리락쿠마",
+                    R.drawable.sample3 to "광어 엔가와",
+                )
 
                 TodaySelectionRow(dummyList)
             }
@@ -88,13 +92,13 @@ fun HomeScreen() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 30.dp)
+                    .padding(horizontal = 24.dp)
             ) {
                 Text(
                     text = "지금 놓치면 사라져요!",
                     style = TextStyle(
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
                         color = MainBrown
                     ),
                     modifier = Modifier.padding(vertical = 18.dp)

@@ -1,8 +1,6 @@
 package com.ssafy.lasttable.core.component
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -15,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -34,18 +33,14 @@ fun TodaySelectionRow(list: List<Pair<Int, String>>) { // 이미지 소스, 텍�
                 modifier = Modifier.padding(end = 18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Box(
+                Image(
+                    painter = painterResource(item.first),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(80.dp)
-                        .border(1.dp, MainBrown, RoundedCornerShape(16.dp)), // 크기 보려고 임시로 border 설정
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(item.first),
-                        contentDescription = null,
-                        contentScale = ContentScale.FillWidth,
-                    )
-                }
+                        .clip(RoundedCornerShape(16.dp)),
+                )
 
                 Spacer(modifier = Modifier.height(4.dp))
 

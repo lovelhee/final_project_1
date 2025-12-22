@@ -87,7 +87,6 @@ fun BottomNavigationBar(navController: NavController) {
             }
         }
 
-        // 주앙
         val centerItem = bottomNavItemsWithIcon.first { it.isCenter }
 
         Column(
@@ -103,7 +102,7 @@ fun BottomNavigationBar(navController: NavController) {
                         restoreState = true
                     }
                 },
-                modifier = Modifier.size(64.dp),
+                modifier = Modifier.size(60.dp),
                 containerColor = MainBrown,
                 shape = CircleShape,
                 elevation = FloatingActionButtonDefaults.elevation(8.dp)
@@ -111,12 +110,12 @@ fun BottomNavigationBar(navController: NavController) {
                 Image(
                     painter = centerItem.icon,
                     contentDescription = centerItem.label,
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(28.dp),
                     colorFilter = ColorFilter.tint(Color.White)
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp)) // 버튼과 글자 사이 간격
+            Spacer(modifier = Modifier.height(6.dp)) // 버튼과 글자 사이 간격
             Text(
                 text = centerItem.label, // "LastTable"
                 style = MaterialTheme.typography.labelSmall,

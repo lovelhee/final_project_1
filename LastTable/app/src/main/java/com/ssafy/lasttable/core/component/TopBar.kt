@@ -8,6 +8,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -15,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ssafy.lasttable.R
-import com.ssafy.lasttable.core.navigation.Routes
+import com.ssafy.lasttable.core.navigation.bottomNavItems
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -25,8 +26,10 @@ fun TopBar(navController: NavController) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    val canNavigateBack =
-        currentRoute != Routes.HOME && navController.previousBackStackEntry != null
+    val canNavigateBack = remember(currentRoute) {
+        val isBottomRoute = bottomNavItems.any { it.route == currentRoute }
+        !isBottomRoute && navController.previousBackStackEntry != null
+    }
 
     CenterAlignedTopAppBar(
         title = {

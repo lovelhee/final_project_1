@@ -71,7 +71,7 @@ fun AppNavHost(
             }
         }
         composable(Routes.LAST_TABLE) { LastTableScreen() }
-        composable(Routes.CHATBOT) { ChatbotScreen() }
-        composable(Routes.MY) { MyScreen() }
+        composable(Routes.CHATBOT) { ChatbotScreen(navController) }
+        composable(Routes.MY) { MyScreen(navController) }
     }
 }

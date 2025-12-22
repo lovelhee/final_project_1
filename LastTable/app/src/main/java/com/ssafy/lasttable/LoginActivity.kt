@@ -25,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import com.ssafy.lasttable.data.remote.RetrofitUtil
 import com.ssafy.lasttable.data.remote.UserService
 import com.ssafy.lasttable.data.repository.UserRepository
+import com.ssafy.lasttable.ui.login.LoginEmailScreen
 import com.ssafy.lasttable.ui.login.SignUpScreen
 import com.ssafy.lasttable.ui.login.SignUpViewModel
 
@@ -48,8 +49,19 @@ class LoginActivity : ComponentActivity() {
                 composable("login") {
                     LoginScreen(
                         onGoogleLoginClick = { startGoogleLogin() },
+                        onEmailLoginClick = { navController.navigate("email_login") },
                         onSignUpClick = { navController.navigate("signup") },
                         onInquiryClick = { /* 메인 이동 */ }
+                    )
+                }
+
+                composable("email_login") {
+                    LoginEmailScreen(
+                        onBack = { navController.popBackStack() },
+                        onSignUpClick = { navController.navigate("signup") },
+                        onLoginClick = { email, pwd ->
+                            // 나중에 여기에 로그인 API 기능을 입히면 됩니다.
+                        }
                     )
                 }
 

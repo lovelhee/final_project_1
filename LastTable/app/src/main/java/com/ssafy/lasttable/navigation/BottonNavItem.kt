@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.core.navigation
+package com.ssafy.lasttable.navigation
 
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource

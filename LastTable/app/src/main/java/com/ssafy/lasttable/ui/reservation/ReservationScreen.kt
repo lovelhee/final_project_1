@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.feature.reservation
+package com.ssafy.lasttable.ui.reservation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.ssafy.lasttable.R
-import com.ssafy.lasttable.core.component.MySpacer
-import com.ssafy.lasttable.core.navigation.Routes
+import com.ssafy.lasttable.ui.components.MySpacer
+import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch
 

@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.core.component
+package com.ssafy.lasttable.ui.components
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ssafy.lasttable.R
-import com.ssafy.lasttable.core.navigation.bottomNavItems
+import com.ssafy.lasttable.navigation.bottomNavItems
 
 
 @OptIn(ExperimentalMaterial3Api::class)

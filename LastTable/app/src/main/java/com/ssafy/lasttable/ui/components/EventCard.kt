@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.core.component
+package com.ssafy.lasttable.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.ssafy.lasttable.R
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.delay
 

@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.core.navigation
+package com.ssafy.lasttable.navigation
 
 object Routes {
     const val HOME = "home"

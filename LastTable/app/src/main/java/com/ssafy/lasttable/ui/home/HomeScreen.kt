@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.feature.home
+package com.ssafy.lasttable.ui.home
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -26,9 +26,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.R
-import com.ssafy.lasttable.core.component.EventCard
-import com.ssafy.lasttable.core.component.MySpacer
-import com.ssafy.lasttable.core.component.TodaySelectionRow
+import com.ssafy.lasttable.ui.components.EventCard
+import com.ssafy.lasttable.ui.components.MySpacer
+import com.ssafy.lasttable.ui.components.TodaySelectionRow
 import com.ssafy.lasttable.ui.theme.LightGray
 import com.ssafy.lasttable.ui.theme.MainBrown
 

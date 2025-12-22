@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.feature.lasttable
+package com.ssafy.lasttable.ui.lasttable
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

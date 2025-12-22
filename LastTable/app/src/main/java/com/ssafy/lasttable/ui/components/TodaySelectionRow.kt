@@ -1,4 +1,4 @@
-package com.ssafy.lasttable.core.component
+package com.ssafy.lasttable.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column

@@ -21,38 +21,47 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.ssafy.lasttable.R
+import com.ssafy.lasttable.data.remote.model.ChefSelectionItem
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 @Composable
-fun TodaySelectionRow(list: List<Pair<Int, String>>) { // 이미지 소스, 텍스트가 순서대로 들어옴
+fun TodaySelectionRow(list: List<ChefSelectionItem>) {
     LazyRow(
         modifier = Modifier.padding(horizontal = 18.dp)
     ) {
-        items(list) { item ->
-            Column(
-                modifier = Modifier.padding(end = 18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Image(
-                    painter = painterResource(item.first),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clip(RoundedCornerShape(16.dp)),
-                )
+        if (list.isEmpty()) {
+            item {
+                Text("아직은 재료가 없어용")
+            }
 
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = item.second,
-                    style = TextStyle(
-                        fontSize = 12.sp,
-                        color = MainBrown,
-                        fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center
+        } else {
+            items(list) {
+                Column(
+                    modifier = Modifier.padding(end = 18.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.sample3),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(80.dp)
+                            .clip(RoundedCornerShape(16.dp)),
                     )
-                )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = it.name,
+                        style = TextStyle(
+                            fontSize = 12.sp,
+                            color = MainBrown,
+                            fontWeight = FontWeight.SemiBold,
+                            textAlign = TextAlign.Center
+                        )
+                    )
+                }
             }
         }
     }

@@ -18,6 +18,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -25,6 +28,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.ui.components.EventCard
 import com.ssafy.lasttable.ui.components.MySpacer
@@ -34,6 +38,14 @@ import com.ssafy.lasttable.ui.theme.MainBrown
 
 @Composable
 fun HomeScreen() {
+
+    val viewModel: HomeViewModel = viewModel()
+    val selectionList by viewModel.selectionList.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.getSelectionList()
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -69,19 +81,8 @@ fun HomeScreen() {
                     ),
                     modifier = Modifier.padding(vertical = 18.dp, horizontal = 24.dp)
                 )
-
-                val dummyList = listOf(
-                    R.drawable.sample1 to "코리락쿠마",
-                    R.drawable.sample3 to "광어 엔가와",
-                    R.drawable.sample1 to "코리락쿠마",
-                    R.drawable.sample3 to "광어 엔가와",
-                    R.drawable.sample1 to "코리락쿠마",
-                    R.drawable.sample3 to "광어 엔가와",
-                )
-
-                TodaySelectionRow(dummyList)
+                TodaySelectionRow(selectionList)
             }
-
         }
 
 
@@ -126,7 +127,9 @@ fun HomeScreen() {
                     ),
                 ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(2.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(2.dp),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {

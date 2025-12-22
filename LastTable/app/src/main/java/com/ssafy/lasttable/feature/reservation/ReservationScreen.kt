@@ -2,17 +2,12 @@ package com.ssafy.lasttable.feature.reservation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -27,7 +22,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -37,13 +31,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.core.component.MySpacer
+import com.ssafy.lasttable.core.navigation.Routes
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch
 
 @Composable
-fun ReservationScreen() {
+fun ReservationScreen(navController: NavController) {
     val tabs = listOf("추천", "런치", "디너", "단품")
 
     val listState = rememberLazyListState()
@@ -154,10 +150,11 @@ fun ReservationScreen() {
 
                     MySpacer(16.dp)
 
-                    // TODO: 이부분도 메뉴 리스트 개수로 foreach 돌릴 예정... 나중에 파라미터로 Menu 넘겨요...
-                    MenuItem()
-                    MenuItem()
-                    MenuItem()
+                    // TODO: 이부분도 메뉴 리스트 개수로 foreach 돌릴 예정...
+                    // 나중에 메뉴 담아서 넘기기
+                    MenuItem(onItemClick = { navController.navigate(Routes.MENU_DETAIL)})
+                    MenuItem(onItemClick = { navController.navigate(Routes.MENU_DETAIL)})
+                    MenuItem(onItemClick = { navController.navigate(Routes.MENU_DETAIL)})
                 }
             }
         }

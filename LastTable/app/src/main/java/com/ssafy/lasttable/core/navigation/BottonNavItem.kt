@@ -15,7 +15,7 @@ data class BottomNavItem(
 val bottomNavItems = listOf(
     BottomNavItem(Routes.HOME, "홈", R.drawable.ic_home),
     BottomNavItem(Routes.RESERVATION, "예약", R.drawable.ic_reservation),
-    BottomNavItem(Routes.LASTTABLE, "LastTable", R.drawable.ic_lasttable, isCenter = true),
+    BottomNavItem(Routes.LAST_TABLE, "LastTable", R.drawable.ic_lasttable, isCenter = true),
     BottomNavItem(Routes.CHATBOT, "챗봇", R.drawable.ic_chatbot),
     BottomNavItem(Routes.MY, "MY", R.drawable.ic_mypage)
 )

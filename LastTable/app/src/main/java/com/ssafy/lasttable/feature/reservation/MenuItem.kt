@@ -1,15 +1,13 @@
 package com.ssafy.lasttable.feature.reservation
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,13 +19,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.core.component.CircleTextBox
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 
 @Composable
-fun MenuItem() {
+fun MenuItem(onItemClick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 20.dp)
+            .clickable { onItemClick() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
@@ -43,7 +45,11 @@ fun MenuItem() {
         ) {
             Text(
                 text = "런치 코스 A",
-                style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MainBrown)
+                style = TextStyle(
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MainBrown
+                )
             )
 
             Text(
@@ -51,15 +57,7 @@ fun MenuItem() {
                 style = TextStyle(fontSize = 12.sp, color = MainBrown)
             )
 
-            Box(
-                modifier = Modifier.background(MainBrown.copy(alpha = 0.3f), CircleShape).padding(horizontal = 6.dp, vertical = 2.dp),
-                contentAlignment = Alignment.Center
-            ){
-                Text(
-                    text = "오늘의 셰프 셀렉션 니기리 7pcs",
-                    style = TextStyle(fontSize = 10.sp, color = MainBrown)
-                )
-            }
+            CircleTextBox("오늘의 셰프 셀렉션 니기리 7pcs")
         }
 
     }

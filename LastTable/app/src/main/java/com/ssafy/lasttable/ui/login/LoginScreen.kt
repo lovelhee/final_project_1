@@ -231,7 +231,9 @@ private fun BottomLinks(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
-        TextButton(onClick = onSignUpClick) { Text("회원가입", color = textColor) }
+        TextButton(onClick = { onSignUpClick() }) {
+            Text("회원가입", color = textColor)
+        }
         Text(" | ", color = textColor)
         TextButton(onClick = onInquiryClick) { Text("문의하기", color = textColor) }
     }

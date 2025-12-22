@@ -1,6 +1,5 @@
 package com.ssafy.lasttable.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -21,12 +20,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
-import com.ssafy.lasttable.data.remote.model.ChefSelectionItem
+import com.ssafy.lasttable.base.ApplicationClass
+import com.ssafy.lasttable.data.remote.model.ChefSelection
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 @Composable
-fun TodaySelectionRow(list: List<ChefSelectionItem>) {
+fun TodaySelectionRow(list: List<ChefSelection>) {
     LazyRow(
         modifier = Modifier.padding(horizontal = 18.dp)
     ) {
@@ -41,13 +42,15 @@ fun TodaySelectionRow(list: List<ChefSelectionItem>) {
                     modifier = Modifier.padding(end = 18.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.sample3),
+                    AsyncImage(
+                        model = "${ApplicationClass.SELECTION_IMG_URL}${it.img}",
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(80.dp)
                             .clip(RoundedCornerShape(16.dp)),
+                        placeholder = painterResource(R.drawable.sample2),
+                        error = painterResource(R.drawable.sample2)
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))

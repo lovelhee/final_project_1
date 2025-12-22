@@ -15,6 +15,18 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
+import androidx.core.content.edit
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.ssafy.lasttable.data.remote.RetrofitUtil
+import com.ssafy.lasttable.data.remote.UserService
+import com.ssafy.lasttable.data.repository.UserRepository
+import com.ssafy.lasttable.ui.login.SignUpScreen
+import com.ssafy.lasttable.ui.login.SignUpViewModel
 
 class LoginActivity : ComponentActivity() {
 
@@ -26,25 +38,42 @@ class LoginActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val webClientId = getString(R.string.server_web_client_id)
-
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestEmail()
-            .requestIdToken(webClientId) // ✅ 이게 핵심 (idToken 받기)
-            .build()
-
-        googleClient = GoogleSignIn.getClient(this, gso)
+        val userService = RetrofitUtil.userService // 4. 이미 만들어진 객체를 가져옵니다.
+        val userRepository = UserRepository(userService)
 
         setContent {
-            LoginScreen(
-                onGoogleLoginClick = { startGoogleLogin() },
-                onEmailLoginClick = { },
-                onSignUpClick = { },
-                onInquiryClick = {
-                    startActivity(Intent(this, MainActivity::class.java))
-                    finish()
+            val navController = rememberNavController()
+
+            NavHost(navController = navController, startDestination = "login") {
+                composable("login") {
+                    LoginScreen(
+                        onGoogleLoginClick = { startGoogleLogin() },
+                        onSignUpClick = { navController.navigate("signup") },
+                        onInquiryClick = { /* 메인 이동 */ }
+                    )
                 }
-            )
+
+                composable("signup") {
+                    // ViewModel에 Repository 주입
+                    val signUpViewModel: SignUpViewModel = viewModel(
+                        factory = object : ViewModelProvider.Factory {
+                            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                                return SignUpViewModel(userRepository) as T
+                            }
+                        }
+                    )
+
+                    SignUpScreen(
+                        viewModel = signUpViewModel,
+                        onBack = { navController.popBackStack() },
+                        onSignUpComplete = {
+                            navController.navigate("login") {
+                                popUpTo("login") { inclusive = true }
+                            }
+                        }
+                    )
+                }
+            }
         }
     }
 
@@ -68,7 +97,6 @@ class LoginActivity : ComponentActivity() {
                     return
                 }
 
-                // ✅ 서버에 idToken 보내기
                 sendIdTokenToServer(idToken)
 
             } catch (e: ApiException) {
@@ -98,27 +126,23 @@ class LoginActivity : ComponentActivity() {
 
                 Log.d("LOGIN", "server code=${response.code}, body=$responseBody")
 
-                // ✅ 1) 성공 체크
                 if (!response.isSuccessful || responseBody.isNullOrBlank()) {
                     Log.e("LOGIN", "server login failed: code=${response.code}")
                     return@Thread
                 }
 
-                // ✅ 2) accessToken 파싱
                 val obj = JSONObject(responseBody)
-                val accessToken = obj.optString("accessToken")  // 서버 응답 키
+                val accessToken = obj.optString("accessToken")
                 if (accessToken.isNullOrBlank()) {
                     Log.e("LOGIN", "accessToken is null. body=$responseBody")
                     return@Thread
                 }
 
-                // ✅ 3) 토큰 저장
                 getSharedPreferences("auth", MODE_PRIVATE)
-                    .edit()
-                    .putString("jwt", accessToken)
-                    .apply()
+                    .edit {
+                        putString("jwt", accessToken)
+                    }
 
-                // ✅ 4) 메인으로 이동 (UI 쓰레드에서)
                 runOnUiThread {
                     startActivity(Intent(this, MainActivity::class.java))
                     finish()

@@ -1,6 +1,16 @@
 package com.ssafy.lasttable.ui.login
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
+
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,10 +36,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -103,6 +115,14 @@ fun LoginScreen(
                     .height(buttonHeight)
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
+
+                    SpeechBubble(
+                        text = "3초만에 시작하기 🚀",
+                        modifier = Modifier.padding(bottom = 6.dp)
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
                     GoogleLoginImageButton(
                         buttonRes = R.drawable.ic_google_login,
                         onClick = onGoogleLoginClick,
@@ -211,9 +231,60 @@ private fun BottomLinks(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
-        TextButton(onClick = onSignUpClick) { Text("회원가입", color = textColor) }
+        TextButton(onClick = { onSignUpClick() }) {
+            Text("회원가입", color = textColor)
+        }
         Text(" | ", color = textColor)
         TextButton(onClick = onInquiryClick) { Text("문의하기", color = textColor) }
+    }
+}
+
+@Composable
+fun SpeechBubble(
+    text: String,
+    modifier: Modifier = Modifier,
+    backgroundColor: Color = Color(0xFFF0EAE6),
+    textColor: Color = Color(0xFF2B2B2B)
+) {
+    // ✅ 둥실 애니메이션 (Y축으로 살짝 위아래)
+    val infiniteTransition = rememberInfiniteTransition(label = "bubble")
+    val offsetY by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = -10f, // 위로 10px
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 900),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "offsetY"
+    )
+
+    Column(
+        modifier = modifier.offset { IntOffset(0, offsetY.roundToInt()) },
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Surface(
+            color = backgroundColor,
+            shadowElevation = 8.dp,
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp)
+        ) {
+            Text(
+                text = text,
+                color = textColor,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+            )
+        }
+
+        Canvas(modifier = Modifier.size(width = 18.dp, height = 10.dp)) {
+            val path = Path().apply {
+                moveTo(0f, 0f)
+                lineTo(size.width, 0f)
+                lineTo(size.width / 2f, size.height)
+                close()
+            }
+            drawPath(path = path, color = backgroundColor)
+        }
     }
 }
 

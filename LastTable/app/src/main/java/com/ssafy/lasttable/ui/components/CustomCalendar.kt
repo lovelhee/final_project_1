@@ -48,6 +48,15 @@ fun CustomCalendar(
     val days = remember(currentMonth) { getDaysInMonth(currentMonth) }
     val sdf = SimpleDateFormat("d", Locale.getDefault())
 
+    val todayCal = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }
+
+    val today = todayCal.time
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -137,10 +146,13 @@ fun CustomCalendar(
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 week.forEach { date ->
-                    // 선택된 날짜 여부 판단 (연/월/일이 모두 일치하는지 확인)
+
+                    val isPast = date?.before(today) == true
+
                     val isSelected = if (date != null) {
-                        val selCal =
-                            Calendar.getInstance().apply { timeInMillis = selectedDateMillis }
+                        val selCal = Calendar.getInstance().apply {
+                            timeInMillis = selectedDateMillis
+                        }
                         val dateCal = Calendar.getInstance().apply { time = date }
                         selCal.get(Calendar.YEAR) == dateCal.get(Calendar.YEAR) &&
                                 selCal.get(Calendar.DAY_OF_YEAR) == dateCal.get(Calendar.DAY_OF_YEAR)
@@ -154,7 +166,7 @@ fun CustomCalendar(
                             .clip(RoundedCornerShape(8.dp))
                             .background(if (isSelected) MainBrown else Color.Transparent)
                             .clickable(
-                                enabled = date != null,
+                                enabled = date != null && !isPast,
                                 onClick = { date?.let { onDateSelected(it.time) } }
                             ),
                         contentAlignment = Alignment.Center
@@ -162,15 +174,18 @@ fun CustomCalendar(
                         if (date != null) {
                             Text(
                                 text = sdf.format(date),
-                                style = TextStyle(
-                                    fontSize = 14.sp,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) Color.White else MainBrown
-                                )
+                                fontSize = 14.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                color = when {
+                                    isSelected -> Color.White
+                                    isPast -> MainBrown.copy(alpha = 0.3f)
+                                    else -> MainBrown
+                                }
                             )
                         }
                     }
                 }
+
             }
         }
     }

@@ -7,6 +7,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 
 interface UserService {
     @POST("/api/users") // 회원가입 API
@@ -17,4 +18,10 @@ interface UserService {
 
     @POST("/api/users/login")
     suspend fun login(@Body user: LoginRequest): Response<UserResponse>
+
+    @PUT("/api/users/{userId}/name")
+    suspend fun updateUserName(
+        @retrofit2.http.Path("userId") userId: String,
+        @Body body: Map<String, String>
+    ): Response<String>
 }

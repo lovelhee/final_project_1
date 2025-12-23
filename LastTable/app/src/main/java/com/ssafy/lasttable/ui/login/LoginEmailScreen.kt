@@ -82,7 +82,7 @@ fun LoginEmailScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text("비밀번호", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)

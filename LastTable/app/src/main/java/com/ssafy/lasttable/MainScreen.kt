@@ -1,16 +1,26 @@
 package com.ssafy.lasttable
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -27,9 +37,11 @@ import com.ssafy.lasttable.ui.lasttable.LastTableScreen
 import com.ssafy.lasttable.ui.my.MyScreen
 import com.ssafy.lasttable.ui.reservation.MenuDetailScreen
 import com.ssafy.lasttable.ui.reservation.ReservationScreen
+import com.ssafy.lasttable.ui.theme.MainBrown
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun MainScreen() {
+fun MainScreen(showNfcDialog: MutableState<Boolean>) {
     val navController = rememberNavController()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
@@ -61,9 +73,37 @@ fun MainScreen() {
             navController = navController,
             modifier = Modifier.padding(adjustedPadding)
         )
+
+        if (showNfcDialog.value) {
+            AlertDialog(
+                onDismissRequest = { showNfcDialog.value = false },
+                confirmButton = {
+                    Button(
+                        onClick = { showNfcDialog.value = false },
+                        colors = ButtonDefaults.buttonColors(containerColor = MainBrown)
+                    ) {
+                        Text("확인")
+                    }
+                },
+                title = {
+                    Text(
+                        text = "매장 도착 확인",
+                        fontSize = 18.sp, // 글씨 크기 조절
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.Black
+                    )
+                },
+                text = {
+                    Text(text = "LastTable NFC가 인식되었습니다.\n매장에 도착하신 것을 환영합니다!")
+                },
+                containerColor = Color.White,
+                shape = RoundedCornerShape(16.dp)
+            )
+        }
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavHost(
     navController: NavHostController,

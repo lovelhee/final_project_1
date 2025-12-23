@@ -1,6 +1,8 @@
 package com.ssafy.lasttable.ui.components
 
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -17,6 +19,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.navigation.bottomNavItems
+import com.ssafy.lasttable.ui.theme.MainBrown
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,10 +47,10 @@ fun TopBar(navController: NavController) {
             if (canNavigateBack) {
                 IconButton(onClick = { navController.popBackStack() }) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_back),
+                        imageVector = Icons.Filled.KeyboardArrowLeft,
                         contentDescription = "Back",
-                        modifier = Modifier.size(20.dp),
-                        tint = Color.Unspecified
+                        modifier = Modifier.size(30.dp),
+                        tint = MainBrown
 
                     )
                 }

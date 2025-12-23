@@ -1,13 +1,13 @@
 package com.ssafy.lasttable.ui.home
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,21 +29,31 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.EventCard
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.TodaySelectionRow
+import com.ssafy.lasttable.ui.lasttable.LastTableViewModel
+import com.ssafy.lasttable.ui.reservation.LastTableItemRow
 import com.ssafy.lasttable.ui.theme.LightGray
 import com.ssafy.lasttable.ui.theme.MainBrown
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(navController: NavController) {
 
-    val viewModel: HomeViewModel = viewModel()
-    val selectionList by viewModel.selectionList.collectAsState()
+    val hViewModel: HomeViewModel = viewModel()
+    val lViewModel: LastTableViewModel = viewModel()
+
+    val selectionList by hViewModel.selectionList.collectAsState()
+
+    val lastTables by lViewModel.lastTables.collectAsState()
 
     LaunchedEffect(Unit) {
-        viewModel.getSelectionList()
+        hViewModel.getSelectionList()
+        lViewModel.loadLastTables()
     }
 
     LazyColumn(
@@ -109,16 +119,19 @@ fun HomeScreen() {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(160.dp)
-                        .padding(bottom = 15.dp)
-                        .background(MainBrown)
                 ) {
-
+                    lastTables
+                        .take(3)
+                        .forEach { item ->
+                            LastTableItemRow(item) { }
+                        }
                 }
 
                 Button(
-                    onClick = {},
-                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { navController.navigate(Routes.LAST_TABLE) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 30.dp),
                     shape = RoundedCornerShape(10.dp),
                     border = BorderStroke(1.2.dp, MainBrown),
                     colors = ButtonDefaults.buttonColors(

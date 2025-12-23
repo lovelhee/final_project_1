@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ssafy.lasttable.data.remote.model.Menu
+import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.remote.model.ReservationRequest
 import com.ssafy.lasttable.data.repository.ReservationRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,6 +32,10 @@ class ReservationViewModel(
 
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
+
+    private val _lastTables = MutableStateFlow<List<Reservation>>(emptyList())
+    val lastTables: StateFlow<List<Reservation>> = _lastTables
+
 
     fun getMenu(id: Long) {
         viewModelScope.launch {

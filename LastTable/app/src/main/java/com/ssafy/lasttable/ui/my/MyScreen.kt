@@ -27,7 +27,6 @@ import com.ssafy.lasttable.R
 import com.ssafy.lasttable.ui.components.TopBar
 import com.ssafy.lasttable.ui.theme.MainBrown
 
-// 예약 정보 데이터 클래스
 data class ReservationInfo(
     val title: String,
     val date: String,
@@ -39,7 +38,6 @@ data class ReservationInfo(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MyScreen(navController: NavController) {
-    // 예시 데이터 리스트
     val reservations = listOf(
         ReservationInfo("런치 코스 A", "2025.12.20(토)", "오후 2:00", 2, R.drawable.sample1),
         ReservationInfo("런치 코스 A", "2025.12.11(토)", "오후 2:00", 2, R.drawable.sample1),
@@ -48,7 +46,6 @@ fun MyScreen(navController: NavController) {
     )
 
     Scaffold(
-        topBar = { TopBar(navController = navController) },
         containerColor = Color.White
     ) { padding ->
         LazyColumn(
@@ -57,19 +54,18 @@ fun MyScreen(navController: NavController) {
                 .padding(padding)
                 .background(Color.White)
         ) {
-            // 1. 프로필 영역
             item {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 30.dp),
+                        .padding(bottom = 30.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.img_user),
                         contentDescription = "사용자 프로필",
                         modifier = Modifier
-                            .size(150.dp)
+                            .size(100.dp)
                             .clip(CircleShape),
                         contentScale = ContentScale.Crop
                     )
@@ -81,15 +77,12 @@ fun MyScreen(navController: NavController) {
                         color = Color.Black
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    // 내 정보 수정 버튼 (챗봇 버튼과 동일 스타일)
-                    // MyScreen.kt 내의 버튼 부분 수정
                     Surface(
                         onClick = { /* 수정 페이지 이동 */ },
-                        color = Color(0xFFF8F8F8), // 배경색 #F8F8F8
+                        color = Color(0xFFF8F8F8),
                         shape = RoundedCornerShape(30.dp),
                         shadowElevation = 0.dp,
-                        // Modifier.border 대신 Surface의 border 파라미터 사용으로 흰색 틈 제거
-                        border = BorderStroke(1.dp, Color(0xFFE0D9D6)), // 테두리 #E0D9D6
+                        border = BorderStroke(1.dp, Color(0xFFE0D9D6)),
                         modifier = Modifier.padding(top = 8.dp)
                     ) {
                         Text(
@@ -103,7 +96,6 @@ fun MyScreen(navController: NavController) {
                 }
             }
 
-            // 2. 중간 회색 빈 칸 (#F8F8F8)
             item {
                 Spacer(
                     modifier = Modifier
@@ -113,7 +105,6 @@ fun MyScreen(navController: NavController) {
                 )
             }
 
-            // 3. 내 예약 정보 섹션
             item {
                 Text(
                     text = "내 예약 정보",
@@ -123,7 +114,6 @@ fun MyScreen(navController: NavController) {
                 )
             }
 
-            // 예약 정보 리스트
             items(reservations) { reservation ->
                 ReservationItem(reservation)
             }
@@ -139,7 +129,6 @@ fun ReservationItem(reservation: ReservationInfo) {
             .padding(horizontal = 24.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // 예약 사진
         Image(
             painter = painterResource(id = reservation.imageRes),
             contentDescription = reservation.title,
@@ -151,7 +140,6 @@ fun ReservationItem(reservation: ReservationInfo) {
 
         Spacer(modifier = Modifier.width(16.dp))
 
-        // 코스명 및 상세 정보
         Column {
             Text(
                 text = reservation.title,

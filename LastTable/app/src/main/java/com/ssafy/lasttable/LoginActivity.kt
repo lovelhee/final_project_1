@@ -33,13 +33,20 @@ class LoginActivity : ComponentActivity() {
 
     private lateinit var googleClient: GoogleSignInClient
 
-    private val BASE_URL = "http://192.168.32.97:9987" // ✅ 공쥬님 서버 포트 9987
+    private val BASE_URL = "http://192.168.32.97:9987"
     private val RC_GOOGLE = 1001
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val userService = RetrofitUtil.userService // 4. 이미 만들어진 객체를 가져옵니다.
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken("705822152420-860luia13c3p1f61orstdi1d8g47csf6.apps.googleusercontent.com")
+            .requestEmail()
+            .build()
+
+        googleClient = GoogleSignIn.getClient(this, gso)
+
+        val userService = RetrofitUtil.userService
         val userRepository = UserRepository(userService)
 
         setContent {
@@ -66,7 +73,6 @@ class LoginActivity : ComponentActivity() {
                 }
 
                 composable("signup") {
-                    // ViewModel에 Repository 주입
                     val signUpViewModel: SignUpViewModel = viewModel(
                         factory = object : ViewModelProvider.Factory {
                             override fun <T : ViewModel> create(modelClass: Class<T>): T {

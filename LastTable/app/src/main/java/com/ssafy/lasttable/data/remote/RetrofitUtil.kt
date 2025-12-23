@@ -5,6 +5,6 @@ import com.ssafy.lasttable.base.ApplicationClass
 
 class RetrofitUtil {
     companion object{
-        val menuService = ApplicationClass.retrofit.create(MenuService::class.java)
+        val reservationService = ApplicationClass.retrofit.create(ReservationService::class.java)
     }
 }

@@ -67,7 +67,7 @@ fun AppNavHost(
         ) { backStackEntry ->
             val menuId = backStackEntry.arguments?.getLong("menuId") // 메뉴 ID를 backStack에서 가져옴
             if (menuId != null) {
-                MenuDetailScreen(menuId = menuId)
+                MenuDetailScreen(navController = navController, menuId = menuId)
             }
         }
         composable(Routes.LAST_TABLE) { LastTableScreen() }

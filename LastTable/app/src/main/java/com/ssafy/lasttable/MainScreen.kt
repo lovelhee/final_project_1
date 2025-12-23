@@ -38,8 +38,10 @@ fun MainScreen() {
     Scaffold(
         topBar = { TopBar(navController) },
         bottomBar = {
-            val shouldShowBottomBar = currentRoute !in listOf(Routes.MENU_DETAIL) &&
-                    !(currentRoute == Routes.CHATBOT && isKeyboardVisible)
+            val shouldShowBottomBar =
+                !currentRoute.orEmpty().startsWith(Routes.MENU_DETAIL) &&
+                        !(currentRoute == Routes.CHATBOT && isKeyboardVisible)
+
 
             if (shouldShowBottomBar) {
                 BottomNavigationBar(navController)

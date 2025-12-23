@@ -8,23 +8,31 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.base.ApplicationClass
+import com.ssafy.lasttable.data.remote.model.LastTable
 import com.ssafy.lasttable.ui.components.CircleTextBox
+import com.ssafy.lasttable.ui.lasttable.LastTableUiModel
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 
 @Composable
-fun LastTableItem(onItemClick: () -> Unit) {
+fun LastTableItemRow(
+    item: LastTableUiModel,
+    onItemClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -32,11 +40,15 @@ fun LastTableItem(onItemClick: () -> Unit) {
             .clickable { onItemClick() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Image(
-            painter = painterResource(R.drawable.sample2),
+        AsyncImage(
+            model = "${ApplicationClass.SELECTION_IMG_URL}${item.menuImg}",
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.size(80.dp)
+            modifier = Modifier
+                .size(80.dp)
+                .clip(RoundedCornerShape(16.dp)),
+            placeholder = painterResource(R.drawable.sample2),
+            error = painterResource(R.drawable.sample2)
         )
 
         Column(
@@ -44,7 +56,7 @@ fun LastTableItem(onItemClick: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Text(
-                text = "런치 코스 A",
+                text = item.menuName,
                 style = TextStyle(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -53,16 +65,16 @@ fun LastTableItem(onItemClick: () -> Unit) {
             )
 
             Text(
-                text = "다양한 부위를 한 번에 즐길 수 있는 시그니처 코스",
+                text = item.menuDescription,
                 style = TextStyle(fontSize = 12.sp, color = MainBrown)
             )
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                CircleTextBox("D-2")
-                CircleTextBox("3명")
-                CircleTextBox("11:30")
+                CircleTextBox(item.dDayText)
+                CircleTextBox(item.peopleText)
+                CircleTextBox(item.timeText)
             }
         }
     }

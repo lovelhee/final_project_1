@@ -1,6 +1,8 @@
 package com.ssafy.lasttable.ui.reservation
 
+import android.os.Build
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,20 +43,24 @@ import com.ssafy.lasttable.R
 import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.ReserveBottomBar
+import com.ssafy.lasttable.ui.lasttable.LastTableViewModel
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuDetailScreen(
     navController: NavController,
     menuId: Long
 ) {
-    val viewModel: ReservationViewModel = viewModel()
-    val menu by viewModel.menu.collectAsState()
+    val rViewModel: ReservationViewModel = viewModel()
+    val lViewModel: LastTableViewModel = viewModel()
+
+    val menu by rViewModel.menu.collectAsState()
     val selectionSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val confirmSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
@@ -68,11 +74,16 @@ fun MenuDetailScreen(
 
     val context = LocalContext.current
 
+    val lastTables by lViewModel.lastTables.collectAsState()
+
     LaunchedEffect(menuId) {
-        viewModel.getMenu(menuId)
+        rViewModel.getMenu(menuId)
+        lViewModel.loadLastTablesByMenu(menuId)
+
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val today = dateFormat.format(Date())
-        viewModel.fetchAvailableTimes(menuId, today)
+
+        rViewModel.fetchAvailableTimes(menuId, today)
     }
 
     Scaffold(
@@ -94,7 +105,6 @@ fun MenuDetailScreen(
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             item {
-                MySpacer(30.dp)
                 Text(
                     text = menu.name,
                     style = TextStyle(
@@ -152,8 +162,9 @@ fun MenuDetailScreen(
                     Column(
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        LastTableItem({})
-                        LastTableItem({})
+                        lastTables.forEach {
+                            LastTableItemRow(it, {})
+                        }
                     }
                 }
             }
@@ -168,7 +179,7 @@ fun MenuDetailScreen(
             dragHandle = null
         ) {
             ReservationSelectionSheet(
-                viewModel = viewModel,
+                viewModel = rViewModel,
                 menuId = menuId,
                 onNextClick = { date, time, count ->
                     selectedDate = date
@@ -203,7 +214,7 @@ fun MenuDetailScreen(
                         peopleCount = selectedCount
                     )
 
-                    viewModel.createReservation(
+                    rViewModel.createReservation(
                         request = request,
                         onSuccess = {
                             showConfirmSheet = false

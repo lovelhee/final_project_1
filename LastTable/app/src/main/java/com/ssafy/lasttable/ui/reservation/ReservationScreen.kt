@@ -172,7 +172,7 @@ fun ReservationScreen(navController: NavController) {
                             text = title,
                             style = TextStyle(
                                 fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = MainBrown
                             )
                         )
@@ -190,7 +190,7 @@ fun ReservationScreen(navController: NavController) {
                             }
                         }
 
-                        MySpacer(32.dp)
+                        MySpacer(20.dp)
 
                     }
                 }

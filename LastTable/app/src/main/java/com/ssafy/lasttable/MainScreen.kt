@@ -1,5 +1,7 @@
 package com.ssafy.lasttable
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -37,6 +39,7 @@ import com.ssafy.lasttable.ui.reservation.MenuDetailScreen
 import com.ssafy.lasttable.ui.reservation.ReservationScreen
 import com.ssafy.lasttable.ui.theme.MainBrown
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun MainScreen(showNfcDialog: MutableState<Boolean>) {
     val navController = rememberNavController()
@@ -100,6 +103,7 @@ fun MainScreen(showNfcDialog: MutableState<Boolean>) {
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavHost(
     navController: NavHostController,

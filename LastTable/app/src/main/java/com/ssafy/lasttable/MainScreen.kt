@@ -82,7 +82,7 @@ fun AppNavHost(
         ) { backStackEntry ->
             val menuId = backStackEntry.arguments?.getLong("menuId")
             if (menuId != null) {
-                MenuDetailScreen(menuId = menuId)
+                MenuDetailScreen(navController = navController, menuId = menuId)
             }
         }
         composable(Routes.LAST_TABLE) { LastTableScreen() }

@@ -15,7 +15,7 @@ class RetrofitUtil {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 
-        val menuService: MenuService = retrofit.create(MenuService::class.java)
+        val reservationService: ReservationService = retrofit.create(ReservationService::class.java)
         val userService: UserService = retrofit.create(UserService::class.java)
     }
 }

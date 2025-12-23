@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.rememberCoroutineScope
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -28,12 +29,13 @@ import com.ssafy.lasttable.data.repository.UserRepository
 import com.ssafy.lasttable.ui.login.LoginEmailScreen
 import com.ssafy.lasttable.ui.login.SignUpScreen
 import com.ssafy.lasttable.ui.login.SignUpViewModel
+import kotlinx.coroutines.launch
 
 class LoginActivity : ComponentActivity() {
 
     private lateinit var googleClient: GoogleSignInClient
 
-    private val BASE_URL = "http://192.168.32.97:9987"
+    private val BASE_URL = "http://192.168.32.98:9987"
     private val RC_GOOGLE = 1001
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,11 +65,39 @@ class LoginActivity : ComponentActivity() {
                 }
 
                 composable("email_login") {
+                    val coroutineScope = rememberCoroutineScope()
+                    val context = androidx.compose.ui.platform.LocalContext.current
+
                     LoginEmailScreen(
                         onBack = { navController.popBackStack() },
                         onSignUpClick = { navController.navigate("signup") },
-                        onLoginClick = { email, pwd ->
-                            // 나중에 여기에 로그인 API 기능을 입히면 됩니다.
+                        onLoginClick = { id, password ->
+                            coroutineScope.launch {
+                                try {
+                                    val request = com.ssafy.lasttable.data.remote.model.LoginRequest(
+                                        userId = id,
+                                        pwd = password
+                                    )
+                                    val response = userRepository.login(request)
+
+                                    if (response.isSuccessful && response.body() != null) {
+                                        val user = response.body()!!
+
+                                        getSharedPreferences("auth", MODE_PRIVATE).edit {
+                                            putString("userId", user.userId)
+                                        }
+
+                                        val intent = Intent(this@LoginActivity, MainActivity::class.java)
+                                        startActivity(intent)
+                                        finish()
+                                    } else {
+                                        android.widget.Toast.makeText(context, "로그인 실패: 정보를 확인하세요", android.widget.Toast.LENGTH_SHORT).show()
+                                    }
+                                } catch (e: Exception) {
+                                    android.util.Log.e("LOGIN_ERROR", "Error: ${e.message}")
+                                    android.widget.Toast.makeText(context, "네트워크 에러가 발생했습니다.", android.widget.Toast.LENGTH_SHORT).show()
+                                }
+                            }
                         }
                     )
                 }

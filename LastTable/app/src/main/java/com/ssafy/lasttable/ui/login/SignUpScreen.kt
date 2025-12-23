@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
+import androidx.compose.material3.AlertDialogDefaults.containerColor
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,7 +37,7 @@ import org.json.JSONObject
 fun SignUpScreen(
     onBack: () -> Unit = {},
     viewModel: SignUpViewModel,
-    onSignUpComplete: () -> Unit // 가입 성공 시 실행될 콜백
+    onSignUpComplete: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -47,10 +48,8 @@ fun SignUpScreen(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    // 비밀번호 유효성 체크
     val isPasswordValid = password.length >= 6
 
-    // 단계별 노출 로직
     val showPassword = email.isNotEmpty() && emailStatus == "Valid"
     val showName = showPassword && isPasswordValid
     val showPhone = showName && name.isNotEmpty()
@@ -64,11 +63,15 @@ fun SignUpScreen(
     val progress by animateFloatAsState(targetValue = currentStep / 4f)
 
     Scaffold(
+        containerColor = Color.White,
         topBar = {
             Column {
                 CenterAlignedTopAppBar(
                     title = { Text("회원 가입", fontSize = 18.sp, fontWeight = FontWeight.Bold) },
-                    actions = { IconButton(onClick = onBack) { Icon(Icons.Default.Close, "닫기") } }
+                    actions = { IconButton(onClick = onBack) { Icon(Icons.Default.Close, "닫기") } },
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = Color.White
+                    )
                 )
                 LinearProgressIndicator(
                     progress = { progress },
@@ -81,12 +84,11 @@ fun SignUpScreen(
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp).animateContentSize()
         ) {
-            // 이메일 입력
             SignUpTextField(
                 label = "가입을 위해\n이메일을 입력해주세요.",
                 value = email,
                 onValueChange = {
-                    val trimmedValue = it.trim() // 5. 공백 제거 필수!
+                    val trimmedValue = it.trim()
                     email = trimmedValue
                     scope.launch {
                         val isDup = viewModel.checkEmailDuplicate(trimmedValue)
@@ -104,7 +106,6 @@ fun SignUpScreen(
                 }
             )
 
-            // 비밀번호 입력 (6자 미만 빨간 알림 추가)
             if (showPassword || password.isNotEmpty()) {
                 Spacer(Modifier.height(24.dp))
                 SignUpTextField(
@@ -135,7 +136,7 @@ fun SignUpScreen(
                 onClick = {
                     viewModel.submitSignUp(
                         UserRequest(email, password, name, phone),
-                        onSuccess = { onSignUpComplete() }, // 성공 시 로그인 화면 이동
+                        onSuccess = { onSignUpComplete() },
                         onFailure = { msg ->
                             android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
                         }
@@ -171,7 +172,6 @@ fun SignUpTextField(
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             isError = isError,
             singleLine = true,
-            // 테두리 색상 수정: 보라색 대신 브라운
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = MainBrown,
                 focusedLabelColor = MainBrown,

@@ -10,5 +10,13 @@ data class UserRequest(
 )
 
 data class UserResponse(
-    val userId: String
+    val userId: String,
+    val name: String,
+    val phone: String,
+    val pwd: String
+)
+
+data class LoginRequest(
+    @SerializedName("userId") val userId: String,
+    @SerializedName("pwd") val pwd: String
 )

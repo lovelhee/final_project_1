@@ -30,6 +30,7 @@ import com.ssafy.lasttable.ui.login.LoginEmailScreen
 import com.ssafy.lasttable.ui.login.SignUpScreen
 import com.ssafy.lasttable.ui.login.SignUpViewModel
 import kotlinx.coroutines.launch
+import androidx.core.net.toUri
 
 class LoginActivity : ComponentActivity() {
 
@@ -53,6 +54,7 @@ class LoginActivity : ComponentActivity() {
 
         setContent {
             val navController = rememberNavController()
+            val context = androidx.compose.ui.platform.LocalContext.current
 
             NavHost(navController = navController, startDestination = "login") {
                 composable("login") {
@@ -60,7 +62,13 @@ class LoginActivity : ComponentActivity() {
                         onGoogleLoginClick = { startGoogleLogin() },
                         onEmailLoginClick = { navController.navigate("email_login") },
                         onSignUpClick = { navController.navigate("signup") },
-                        onInquiryClick = { /* 메인 이동 */ }
+                        onInquiryClick = {
+                            val phoneNumber = "051-789-4321"
+                            val intent = Intent(Intent.ACTION_DIAL).apply {
+                                data = "tel:$phoneNumber".toUri()
+                            }
+                            context.startActivity(intent)
+                        }
                     )
                 }
 
@@ -98,6 +106,13 @@ class LoginActivity : ComponentActivity() {
                                     android.widget.Toast.makeText(context, "네트워크 에러가 발생했습니다.", android.widget.Toast.LENGTH_SHORT).show()
                                 }
                             }
+                        },
+                        onInquiryClick = {
+                            val phoneNumber = "051-789-4321"
+                            val intent = android.content.Intent(android.content.Intent.ACTION_DIAL).apply {
+                                data = "tel:$phoneNumber".toUri()
+                            }
+                            context.startActivity(intent)
                         }
                     )
                 }

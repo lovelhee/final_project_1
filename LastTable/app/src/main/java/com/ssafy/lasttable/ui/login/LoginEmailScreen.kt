@@ -24,7 +24,8 @@ import okhttp3.internal.wait
 fun LoginEmailScreen(
     onBack: () -> Unit = {},
     onSignUpClick: () -> Unit = {},
-    onLoginClick: (String, String) -> Unit
+    onLoginClick: (String, String) -> Unit,
+    onInquiryClick: () -> Unit = {}
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -146,8 +147,8 @@ fun LoginEmailScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            TextButton(onClick = { /* 비밀번호 재설정 로직 */ }) {
-                Text("비밀번호 재설정", color = Color.Gray, fontSize = 14.sp)
+            TextButton(onClick = onInquiryClick) {
+                Text("문의하기", color = Color.Gray, fontSize = 14.sp)
             }
         }
     }

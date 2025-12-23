@@ -1,5 +1,6 @@
 package com.ssafy.lasttable.ui.login
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -17,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.ui.theme.MainBrown
+import okhttp3.internal.wait
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -29,8 +31,12 @@ fun LoginEmailScreen(
     var password by remember { mutableStateOf("") }
 
     Scaffold(
+        containerColor = Color.White,
         topBar = {
             TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.White
+                ),
                 title = {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         Text(
@@ -46,7 +52,6 @@ fun LoginEmailScreen(
                         Icon(Icons.Default.ArrowBack, contentDescription = "뒤로가기", tint = MainBrown)
                     }
                 },
-                // 제목을 가운데 정렬하기 위해 빈 액션 추가
                 actions = { Spacer(modifier = Modifier.size(48.dp)) }
             )
         }
@@ -60,7 +65,6 @@ fun LoginEmailScreen(
         ) {
             Spacer(modifier = Modifier.height(60.dp))
 
-            // 이메일 입력 필드
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text("이메일", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)
                 Spacer(modifier = Modifier.height(8.dp))
@@ -80,7 +84,6 @@ fun LoginEmailScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // 비밀번호 입력 필드
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text("비밀번호", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black)
                 Spacer(modifier = Modifier.height(8.dp))
@@ -102,7 +105,6 @@ fun LoginEmailScreen(
 
             Spacer(modifier = Modifier.height(48.dp))
 
-            // 로그인 버튼
             Button(
                 onClick = { onLoginClick(email, password) },
                 modifier = Modifier
@@ -116,7 +118,6 @@ fun LoginEmailScreen(
 
             Spacer(modifier = Modifier.height(40.dp))
 
-            // 구분선 및 또는
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -133,7 +134,6 @@ fun LoginEmailScreen(
 
             Spacer(modifier = Modifier.height(40.dp))
 
-            // 이메일로 회원가입 버튼
             OutlinedButton(
                 onClick = onSignUpClick,
                 modifier = Modifier
@@ -147,7 +147,6 @@ fun LoginEmailScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // 비밀번호 재설정 텍스트
             TextButton(onClick = { /* 비밀번호 재설정 로직 */ }) {
                 Text("비밀번호 재설정", color = Color.Gray, fontSize = 14.sp)
             }
@@ -158,7 +157,6 @@ fun LoginEmailScreen(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LoginEmailScreenPreview() {
-    // 테마가 적용된 상태로 미리보기를 출력합니다.
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background

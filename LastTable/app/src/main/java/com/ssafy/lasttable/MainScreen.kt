@@ -1,11 +1,16 @@
 package com.ssafy.lasttable
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -26,24 +31,34 @@ import com.ssafy.lasttable.ui.reservation.ReservationScreen
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
-
-    val hideBottomNavRoutes = listOf(
-        Routes.MENU_DETAIL,
-    )
-
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
 
+    val isKeyboardVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
+
     Scaffold(
-        topBar = {
-            TopBar(navController)
-        },
+        topBar = { TopBar(navController) },
         bottomBar = {
-            if (currentRoute !in hideBottomNavRoutes && currentRoute?.contains(Routes.MENU_DETAIL) != true) {
+            val shouldShowBottomBar = currentRoute !in listOf(Routes.MENU_DETAIL) &&
+                    !(currentRoute == Routes.CHATBOT && isKeyboardVisible)
+
+            if (shouldShowBottomBar) {
                 BottomNavigationBar(navController)
             }
         }
     ) { innerPadding ->
-        AppNavHost(navController = navController, modifier = Modifier.padding(innerPadding))
+        val adjustedPadding = if (currentRoute == Routes.CHATBOT) {
+            PaddingValues(
+                top = innerPadding.calculateTopPadding(),
+                bottom = if (isKeyboardVisible) 0.dp else innerPadding.calculateBottomPadding()
+            )
+        } else {
+            innerPadding
+        }
+
+        AppNavHost(
+            navController = navController,
+            modifier = Modifier.padding(adjustedPadding)
+        )
     }
 }
 
@@ -65,7 +80,7 @@ fun AppNavHost(
                 type = NavType.LongType
             })
         ) { backStackEntry ->
-            val menuId = backStackEntry.arguments?.getLong("menuId") // 메뉴 ID를 backStack에서 가져옴
+            val menuId = backStackEntry.arguments?.getLong("menuId")
             if (menuId != null) {
                 MenuDetailScreen(menuId = menuId)
             }

@@ -10,10 +10,10 @@ data class UserRequest(
 )
 
 data class UserResponse(
+    val accessToken: String,
     val userId: String,
     val name: String,
-    val phone: String,
-    val pwd: String
+    val phone: String
 )
 
 data class LoginRequest(

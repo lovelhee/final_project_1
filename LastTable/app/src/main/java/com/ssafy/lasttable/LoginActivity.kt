@@ -42,6 +42,15 @@ class LoginActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val sharedPref = getSharedPreferences("auth", MODE_PRIVATE)
+        val savedToken = sharedPref.getString("jwt", null)
+
+        if (!savedToken.isNullOrBlank()) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
             .requestIdToken("705822152420-860luia13c3p1f61orstdi1d8g47csf6.apps.googleusercontent.com")
             .requestEmail()
@@ -91,12 +100,15 @@ class LoginActivity : ComponentActivity() {
                                     if (response.isSuccessful && response.body() != null) {
                                         val user = response.body()!!
 
+                                        // ✅ 서버에서 준 accessToken을 'jwt'라는 키로 기기에 저장합니다.
                                         getSharedPreferences("auth", MODE_PRIVATE).edit {
+                                            putString("jwt", user.accessToken)
                                             putString("userId", user.userId)
+                                            putString("userName", user.name)
+                                            apply()
                                         }
 
-                                        val intent = Intent(this@LoginActivity, MainActivity::class.java)
-                                        startActivity(intent)
+                                        startActivity(Intent(this@LoginActivity, MainActivity::class.java))
                                         finish()
                                     } else {
                                         android.widget.Toast.makeText(context, "로그인 실패: 정보를 확인하세요", android.widget.Toast.LENGTH_SHORT).show()

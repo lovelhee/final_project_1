@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.rememberCoroutineScope
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
@@ -15,36 +16,127 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
+import androidx.core.content.edit
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.ssafy.lasttable.data.remote.RetrofitUtil
+import com.ssafy.lasttable.data.remote.UserService
+import com.ssafy.lasttable.data.repository.UserRepository
+import com.ssafy.lasttable.ui.login.LoginEmailScreen
+import com.ssafy.lasttable.ui.login.SignUpScreen
+import com.ssafy.lasttable.ui.login.SignUpViewModel
+import kotlinx.coroutines.launch
+import androidx.core.net.toUri
 
 class LoginActivity : ComponentActivity() {
 
     private lateinit var googleClient: GoogleSignInClient
 
-    private val BASE_URL = "http://192.168.32.97:9987" // ✅ 공쥬님 서버 포트 9987
+    private val BASE_URL = "http://192.168.32.98:9987"
     private val RC_GOOGLE = 1001
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val webClientId = getString(R.string.server_web_client_id)
-
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken("705822152420-860luia13c3p1f61orstdi1d8g47csf6.apps.googleusercontent.com")
             .requestEmail()
-            .requestIdToken(webClientId) // ✅ 이게 핵심 (idToken 받기)
             .build()
 
         googleClient = GoogleSignIn.getClient(this, gso)
 
+        val userService = RetrofitUtil.userService
+        val userRepository = UserRepository(userService)
+
         setContent {
-            LoginScreen(
-                onGoogleLoginClick = { startGoogleLogin() },
-                onEmailLoginClick = { },
-                onSignUpClick = { },
-                onInquiryClick = {
-                    startActivity(Intent(this, MainActivity::class.java))
-                    finish()
+            val navController = rememberNavController()
+            val context = androidx.compose.ui.platform.LocalContext.current
+
+            NavHost(navController = navController, startDestination = "login") {
+                composable("login") {
+                    LoginScreen(
+                        onGoogleLoginClick = { startGoogleLogin() },
+                        onEmailLoginClick = { navController.navigate("email_login") },
+                        onSignUpClick = { navController.navigate("signup") },
+                        onInquiryClick = {
+                            val phoneNumber = "051-789-4321"
+                            val intent = Intent(Intent.ACTION_DIAL).apply {
+                                data = "tel:$phoneNumber".toUri()
+                            }
+                            context.startActivity(intent)
+                        }
+                    )
                 }
-            )
+
+                composable("email_login") {
+                    val coroutineScope = rememberCoroutineScope()
+                    val context = androidx.compose.ui.platform.LocalContext.current
+
+                    LoginEmailScreen(
+                        onBack = { navController.popBackStack() },
+                        onSignUpClick = { navController.navigate("signup") },
+                        onLoginClick = { id, password ->
+                            coroutineScope.launch {
+                                try {
+                                    val request = com.ssafy.lasttable.data.remote.model.LoginRequest(
+                                        userId = id,
+                                        pwd = password
+                                    )
+                                    val response = userRepository.login(request)
+
+                                    if (response.isSuccessful && response.body() != null) {
+                                        val user = response.body()!!
+
+                                        getSharedPreferences("auth", MODE_PRIVATE).edit {
+                                            putString("userId", user.userId)
+                                        }
+
+                                        val intent = Intent(this@LoginActivity, MainActivity::class.java)
+                                        startActivity(intent)
+                                        finish()
+                                    } else {
+                                        android.widget.Toast.makeText(context, "로그인 실패: 정보를 확인하세요", android.widget.Toast.LENGTH_SHORT).show()
+                                    }
+                                } catch (e: Exception) {
+                                    android.util.Log.e("LOGIN_ERROR", "Error: ${e.message}")
+                                    android.widget.Toast.makeText(context, "네트워크 에러가 발생했습니다.", android.widget.Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        },
+                        onInquiryClick = {
+                            val phoneNumber = "051-789-4321"
+                            val intent = android.content.Intent(android.content.Intent.ACTION_DIAL).apply {
+                                data = "tel:$phoneNumber".toUri()
+                            }
+                            context.startActivity(intent)
+                        }
+                    )
+                }
+
+                composable("signup") {
+                    val signUpViewModel: SignUpViewModel = viewModel(
+                        factory = object : ViewModelProvider.Factory {
+                            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                                return SignUpViewModel(userRepository) as T
+                            }
+                        }
+                    )
+
+                    SignUpScreen(
+                        viewModel = signUpViewModel,
+                        onBack = { navController.popBackStack() },
+                        onSignUpComplete = {
+                            navController.navigate("login") {
+                                popUpTo("login") { inclusive = true }
+                            }
+                        }
+                    )
+                }
+            }
         }
     }
 
@@ -68,7 +160,6 @@ class LoginActivity : ComponentActivity() {
                     return
                 }
 
-                // ✅ 서버에 idToken 보내기
                 sendIdTokenToServer(idToken)
 
             } catch (e: ApiException) {
@@ -98,27 +189,23 @@ class LoginActivity : ComponentActivity() {
 
                 Log.d("LOGIN", "server code=${response.code}, body=$responseBody")
 
-                // ✅ 1) 성공 체크
                 if (!response.isSuccessful || responseBody.isNullOrBlank()) {
                     Log.e("LOGIN", "server login failed: code=${response.code}")
                     return@Thread
                 }
 
-                // ✅ 2) accessToken 파싱
                 val obj = JSONObject(responseBody)
-                val accessToken = obj.optString("accessToken")  // 서버 응답 키
+                val accessToken = obj.optString("accessToken")
                 if (accessToken.isNullOrBlank()) {
                     Log.e("LOGIN", "accessToken is null. body=$responseBody")
                     return@Thread
                 }
 
-                // ✅ 3) 토큰 저장
                 getSharedPreferences("auth", MODE_PRIVATE)
-                    .edit()
-                    .putString("jwt", accessToken)
-                    .apply()
+                    .edit {
+                        putString("jwt", accessToken)
+                    }
 
-                // ✅ 4) 메인으로 이동 (UI 쓰레드에서)
                 runOnUiThread {
                     startActivity(Intent(this, MainActivity::class.java))
                     finish()

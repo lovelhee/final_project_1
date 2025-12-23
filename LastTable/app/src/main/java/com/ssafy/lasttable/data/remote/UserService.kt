@@ -1,5 +1,6 @@
 package com.ssafy.lasttable.data.remote
 
+import com.ssafy.lasttable.data.remote.model.LoginRequest
 import com.ssafy.lasttable.data.remote.model.UserRequest
 import com.ssafy.lasttable.data.remote.model.UserResponse
 import retrofit2.Response
@@ -13,4 +14,7 @@ interface UserService {
 
     @GET("/api/users") // 전체 유저 조회(중복 체크용)
     suspend fun getAllUsers(): Response<List<UserResponse>>
+
+    @POST("/api/users/login")
+    suspend fun login(@Body user: LoginRequest): Response<UserResponse>
 }

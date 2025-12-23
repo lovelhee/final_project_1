@@ -3,6 +3,7 @@ package com.ssafy.lasttable.ui.reservation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ssafy.lasttable.data.remote.model.ClaimRequest
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.remote.model.ReservationRequest
@@ -98,7 +99,10 @@ class ReservationViewModel(
             repository.createReservation(request)
                 .onSuccess { reservation ->
                     _isLoading.value = false
-                    Log.d(TAG, "createReservation: 예약 성공 - reservationId: ${reservation.reservationId}")
+                    Log.d(
+                        TAG,
+                        "createReservation: 예약 성공 - reservationId: ${reservation.reservationId}"
+                    )
                     onSuccess()
                 }
                 .onFailure { e ->
@@ -111,10 +115,13 @@ class ReservationViewModel(
                         errorMessage.contains("already reserved", ignoreCase = true) ||
                                 errorMessage.contains("이미 예약", ignoreCase = true) ->
                             "해당 시간은 이미 예약되었습니다"
+
                         errorMessage.contains("timeout", ignoreCase = true) ->
                             "서버 응답 시간이 초과되었습니다"
+
                         errorMessage.contains("network", ignoreCase = true) ->
                             "네트워크 연결을 확인해주세요"
+
                         else -> errorMessage
                     }
 
@@ -122,4 +129,30 @@ class ReservationViewModel(
                 }
         }
     }
+
+    fun claimReservation(
+        reservationId: Long,
+        userId: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                repository.claimReservation(
+                    reservationId,
+                    ClaimRequest(userId)
+                )
+
+                // 성공 시 리스트에서 제거
+                _lastTables.value =
+                    _lastTables.value.filterNot { it.reservationId == reservationId }
+
+                onSuccess()
+
+            } catch (e: Exception) {
+                onError(e.message ?: "예약에 실패했습니다")
+            }
+        }
+    }
 }
+

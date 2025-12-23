@@ -17,13 +17,12 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-private const val TAG = "LastTableViewModelViewModel_싸피"
+private const val TAG = "LastTableViewModel_싸피"
 
 @RequiresApi(Build.VERSION_CODES.O)
 class LastTableViewModel(
     private val repository: LastTableRepository = LastTableRepository()
 ) : ViewModel() {
-
     private val _lastTables = MutableStateFlow<List<LastTableUiModel>>(emptyList())
     val lastTables: StateFlow<List<LastTableUiModel>> = _lastTables
 
@@ -65,10 +64,13 @@ fun LastTable.toUiModel(): LastTableUiModel {
         menuName = menuName,
         menuDescription = menuDescription,
         menuImg = menuImg,
+        menuPrice = menuPrice,
         dDayText = if (dDay >= 0) "D-$dDay" else "마감",
+        dateText = reservedDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")),
         timeText = reservedDateTime.format(DateTimeFormatter.ofPattern("HH:mm")),
-        peopleText = "${peopleCount}명"
+        peopleText = "${peopleCount}"
     )
+
 }
 
 
@@ -77,8 +79,9 @@ data class LastTableUiModel(
     val menuName: String,
     val menuDescription: String,
     val menuImg: String,
-
+    val menuPrice: Int,
     val dDayText: String,     // "D-2"
+    val dateText: String,     // "2024-12-25"
     val timeText: String,     // "11:30"
-    val peopleText: String   // "3명"
+    val peopleText: String    // "3명"
 )

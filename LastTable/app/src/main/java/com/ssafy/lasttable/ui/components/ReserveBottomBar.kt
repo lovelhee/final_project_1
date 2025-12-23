@@ -54,14 +54,14 @@ fun ReserveBottomBar(onReserveClick: () -> Unit) {
             ) {
                 Column(
                     modifier = Modifier
-                        .weight(0.1f)
-                        .fillMaxHeight(),
+                        .fillMaxHeight()
+                        .weight(0.1f),
                     verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_call),
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(24.dp),
                         tint = MainBrown
                     )
                     Text(

@@ -1,6 +1,7 @@
 package com.ssafy.lasttable.data.remote
 
 import com.ssafy.lasttable.data.remote.model.ChefSelection
+import com.ssafy.lasttable.data.remote.model.ClaimRequest
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.remote.model.ReservationRequest
@@ -43,6 +44,12 @@ interface ReservationService {
     suspend fun cancelReservation(
         @Path("reservationId") reservationId: Long,
         @Body cancelRequest: Reservation
+    ): Reservation
+
+    @POST("/api/reservation/{reservationId}/claim")
+    suspend fun claimReservation(
+        @Path("reservationId") reservationId: Long,
+        @Body request: ClaimRequest
     ): Reservation
 
     @GET("api/reservation/user/{userId}")

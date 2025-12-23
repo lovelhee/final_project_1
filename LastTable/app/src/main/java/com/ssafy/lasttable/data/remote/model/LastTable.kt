@@ -11,4 +11,18 @@ data class LastTable(
     val menuPrice: Int,
     val menuImg: String,
     val menuDescription: String
-)
+
+) {
+    constructor() : this(
+        reservationId = 0L,
+        reservedAt = "",
+        peopleCount = 0,
+        depositAmount = 0,
+        menuId = 0L,
+        menuName = "",
+        menuPrice = 0,
+        menuImg = "",
+        menuDescription = ""
+    )
+
+}

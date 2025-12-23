@@ -72,7 +72,7 @@ fun AppNavHost(
         startDestination = Routes.HOME,
         modifier = modifier.background(Color.White)
     ) {
-        composable(Routes.HOME) { HomeScreen() }
+        composable(Routes.HOME) { HomeScreen(navController) }
         composable(Routes.RESERVATION) { ReservationScreen(navController) }
         composable(
             route = Routes.MENU_DETAIL + "/{menuId}",

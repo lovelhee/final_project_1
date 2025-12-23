@@ -54,10 +54,4 @@ class ReservationRepository {
             )
         }
     }
-
-    suspend fun getLastTable(): Result<List<Reservation>> {
-        return runCatching {
-            RetrofitUtil.reservationService.getLastTable()
-        }
-    }
 }

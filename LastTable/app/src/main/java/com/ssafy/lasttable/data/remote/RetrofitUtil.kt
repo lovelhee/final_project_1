@@ -1,11 +1,9 @@
 package com.ssafy.lasttable.data.remote
 
-import com.ssafy.lasttable.base.ApplicationClass
-import com.ssafy.lasttable.base.ApplicationClass.Companion.retrofit
+import LastTableService
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
-
 
 class RetrofitUtil {
     companion object {
@@ -17,5 +15,6 @@ class RetrofitUtil {
 
         val reservationService: ReservationService = retrofit.create(ReservationService::class.java)
         val userService: UserService = retrofit.create(UserService::class.java)
+        val lastTableService: LastTableService = retrofit.create(LastTableService::class.java)
     }
 }

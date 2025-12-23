@@ -1,0 +1,84 @@
+package com.ssafy.lasttable.ui.lasttable
+
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ssafy.lasttable.data.remote.model.LastTable
+import com.ssafy.lasttable.data.remote.model.Reservation
+import com.ssafy.lasttable.data.repository.LastTableRepository
+import com.ssafy.lasttable.data.repository.ReservationRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+
+private const val TAG = "LastTableViewModelViewModel_싸피"
+
+@RequiresApi(Build.VERSION_CODES.O)
+class LastTableViewModel(
+    private val repository: LastTableRepository = LastTableRepository()
+) : ViewModel() {
+
+    private val _lastTables = MutableStateFlow<List<LastTableUiModel>>(emptyList())
+    val lastTables: StateFlow<List<LastTableUiModel>> = _lastTables
+
+    fun loadLastTables() {
+        viewModelScope.launch {
+            repository.getAll()
+                .onSuccess { list ->
+                    _lastTables.value = list.map { it.toUiModel() }
+                }
+                .onFailure {
+                    _lastTables.value = emptyList()
+                }
+        }
+    }
+
+    fun loadLastTablesByMenu(menuId: Long) {
+        viewModelScope.launch {
+            repository.getByMenu(menuId)
+                .onSuccess { list ->
+                    _lastTables.value = list.map { it.toUiModel() }
+                }
+                .onFailure {
+                    _lastTables.value = emptyList()
+                }
+        }
+    }
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+fun LastTable.toUiModel(): LastTableUiModel {
+    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+    val reservedDateTime = LocalDateTime.parse(reservedAt, formatter)
+
+    val today = LocalDate.now()
+    val dDay = ChronoUnit.DAYS.between(today, reservedDateTime.toLocalDate())
+
+    return LastTableUiModel(
+        reservationId = reservationId,
+        menuName = menuName,
+        menuDescription = menuDescription,
+        menuImg = menuImg,
+        dDayText = if (dDay >= 0) "D-$dDay" else "마감",
+        timeText = reservedDateTime.format(DateTimeFormatter.ofPattern("HH:mm")),
+        peopleText = "${peopleCount}명"
+    )
+}
+
+
+data class LastTableUiModel(
+    val reservationId: Long,
+    val menuName: String,
+    val menuDescription: String,
+    val menuImg: String,
+
+    val dDayText: String,     // "D-2"
+    val timeText: String,     // "11:30"
+    val peopleText: String   // "3명"
+)

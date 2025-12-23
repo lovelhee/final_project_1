@@ -12,6 +12,10 @@ import retrofit2.http.Query
 
 interface ReservationService {
 
+    // 오늘의 셰프 셀렉션 반환
+    @GET("api/selection")
+    suspend fun getSelectionList(): List<ChefSelection>
+
     // 메뉴 반환 (추천/런치/디너/단품)
     @GET("api/menus")
     suspend fun getMenuList(): List<Menu>
@@ -19,10 +23,6 @@ interface ReservationService {
     // 메뉴 조회
     @GET("api/menus/{menuId}")
     suspend fun getMenu(@Path("menuId") id: Long): Menu
-
-    // 오늘의 셰프 셀렉션 반환
-    @GET("api/selection")
-    suspend fun getSelectionList(): List<ChefSelection>
 
     @GET("api/reservation/available-times")
     suspend fun getAvailableTimes(
@@ -43,7 +43,4 @@ interface ReservationService {
         @Path("reservationId") reservationId: Long,
         @Body cancelRequest: String
     ): Reservation
-
-    @GET("api/reservation/last-table")
-    suspend fun getLastTable(): List<Reservation>
 }

@@ -1,6 +1,5 @@
-package com.ssafy.lasttable.ui.reservation
+package com.ssafy.lasttable.ui.lasttable
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,9 +22,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.base.ApplicationClass
-import com.ssafy.lasttable.data.remote.model.LastTable
 import com.ssafy.lasttable.ui.components.CircleTextBox
-import com.ssafy.lasttable.ui.lasttable.LastTableUiModel
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 

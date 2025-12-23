@@ -36,7 +36,7 @@ import com.ssafy.lasttable.ui.components.EventCard
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.TodaySelectionRow
 import com.ssafy.lasttable.ui.lasttable.LastTableViewModel
-import com.ssafy.lasttable.ui.reservation.LastTableItemRow
+import com.ssafy.lasttable.ui.lasttable.LastTableItemRow
 import com.ssafy.lasttable.ui.theme.LightGray
 import com.ssafy.lasttable.ui.theme.MainBrown
 

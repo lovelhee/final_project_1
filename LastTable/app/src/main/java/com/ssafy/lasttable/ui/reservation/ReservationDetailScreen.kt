@@ -43,6 +43,7 @@ import com.ssafy.lasttable.R
 import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.ReserveBottomBar
+import com.ssafy.lasttable.ui.lasttable.LastTableItemRow
 import com.ssafy.lasttable.ui.lasttable.LastTableViewModel
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch

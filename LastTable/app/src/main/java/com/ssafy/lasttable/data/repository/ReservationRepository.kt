@@ -2,6 +2,7 @@ package com.ssafy.lasttable.data.repository
 
 import com.ssafy.lasttable.data.remote.RetrofitUtil
 import com.ssafy.lasttable.data.remote.model.ChefSelection
+import com.ssafy.lasttable.data.remote.model.ClaimRequest
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.remote.model.ReservationRequest
@@ -54,4 +55,17 @@ class ReservationRepository {
             )
         }
     }
+
+    suspend fun claimReservation(
+        reservationId: Long,
+        request: ClaimRequest
+    ): Result<Reservation> =
+        runCatching {
+            RetrofitUtil.reservationService.claimReservation(
+                reservationId,
+                ClaimRequest(
+                    userId = request.userId,
+                )
+            )
+        }
 }

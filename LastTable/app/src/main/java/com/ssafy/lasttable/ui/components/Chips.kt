@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ssafy.lasttable.ui.theme.MainBrown
@@ -42,7 +43,8 @@ fun CountChip(
         Text(
             text = "${count}명",
             color = if (selected) Color.White else MainBrown,
-            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            fontSize = 12.sp,
         )
     }
 }
@@ -66,12 +68,12 @@ fun TimeChip(
                 RoundedCornerShape(8.dp)
             )
             .clickable { onClick() }
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Text(
             text = time,
             color = if (selected) Color.White else MainBrown,
-            fontSize = 14.sp,
+            fontSize = 12.sp,
         )
     }
 }

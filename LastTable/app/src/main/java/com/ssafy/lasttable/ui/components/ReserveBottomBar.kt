@@ -30,7 +30,7 @@ import com.ssafy.lasttable.ui.theme.MainBrown
 
 
 @Composable
-fun ReserveBottomBar() {
+fun ReserveBottomBar(onReserveClick: () -> Unit) {
     Column(
         verticalArrangement = Arrangement.Center
     ) {
@@ -48,13 +48,13 @@ fun ReserveBottomBar() {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 30.dp),
+                    .padding(horizontal = 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Column(
                     modifier = Modifier
-                        .weight(0.2f)
+                        .weight(0.1f)
                         .fillMaxHeight(),
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -77,10 +77,9 @@ fun ReserveBottomBar() {
 
 
                 Button(
-                    onClick = {},
+                    onClick = { onReserveClick() },
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(0.8f),
+                        .weight(0.9f),
                     shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MainBrown,

@@ -1,93 +1,232 @@
-# final_project_1
+# 🍣 LastTable
+
+**LastTable**은 O2O 스시 오마카세 예약 앱으로,
+일반 예약뿐 아니라 취소된 예약을 할인된 가격으로 재판매하는 ‘라스트 테이블 예약’을 중심으로 운영됩니다.
+
+오마카세 특성상 갑작스러운 취소는 매장에 큰 손실이 되기 때문에,
+LastTable은 취소 시점에 따라 합리적인 할인율을 적용해 새로운 고객에게 다시 예약 기회를 제공합니다.
+
+<br>
+
+## 🧾 라스트 테이블 예약 정책
+
+| 취소 시점        | 할인율    |
+| ------------ | ------ |
+| 방문 3일 이내 취소  | 15% 할인 |
+| 방문 1일 이내 취소  | 20% 할인 |
+| 방문 6시간 이내 취소 | 30% 할인 |
+
+이렇게 재판매되는 예약을 **라스트 테이블 예약**이라고 부릅니다.
+
+<br>
+
+## 🔍 예약 유형 비교
+
+| 구분    | 일반 예약 | 라스트 테이블 예약 |
+| ----- | ----- | ---------- |
+| 예약 대상 | 신규 예약 | 취소된 예약 인수  |
+| 날짜/시간 | 선택 가능 | 고정         |
+| 인원 수  | 선택 가능 | 고정         |
+| 가격    | 정상가   | 할인 적용      |
+
+<br>
+
+## 👤 회원 기능
+
+### 0. 회원가입
+
+* 이메일 중복 확인
+* 비밀번호 6자 이상 유효성 검증
+
+<img src="./screenshots/join.jpg" width="180">
+<img src="./screenshots/join_2.jpg" width="180">
+<img src="./screenshots/join_3.jpg" width="180">
+<img src="./screenshots/join_4.jpg" width="180">
+<img src="./screenshots/join_5.jpg" width="180">
+
+<br>
+
+
+### 1. 로그인
+
+* 이메일 로그인
+* 구글 소셜 로그인 지원
+
+### 2. 로그아웃
+
+* 마이페이지에서 로그아웃 가능
+
+<img src="./screenshots/login.jpg" width="180">
+<img src="./screenshots/login_2.jpg" width="180">
+
+### 3. 문의하기
+
+* 매장으로 바로 전화 연결
+
+<img src="./screenshots/call.jpg" width="180">
 
 
 
-## Getting started
+<br>
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🏠 홈 화면
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+* 상단 바
 
-## Add your files
+  * 📍 **지도 버튼**: Google Map을 열어 현재 위치 → 매장까지 길찾기 제공
+  * 🔔 **알림 버튼**: 지난 알림 내역 확인 가능
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+* 이벤트 배너 확인
 
-```
-cd existing_repo
-git remote add origin https://lab.ssafy.com/jenny8530/final_project_1.git
-git branch -M master
-git push -uf origin master
-```
+* 오늘의 재료 확인
 
-## Integrate with your tools
+* 라스트 테이블 예약 리스트 노출
 
-- [ ] [Set up project integrations](https://lab.ssafy.com/jenny8530/final_project_1/-/settings/integrations)
+  * 아이템 클릭 시 바로 예약 화면으로 이동
 
-## Collaborate with your team
+<img src="./screenshots/home.jpg" width="180">
+<img src="./screenshots/home_2.jpg" width="180">
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+<img src="./screenshots/map.jpg" width="180">
+<img src="./screenshots/notification.jpg" width="180">
 
-## Test and Deploy
 
-Use the built-in continuous integration in GitLab.
+<br>
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 📅 예약 화면
 
-***
+* 메뉴 리스트 확인 가능
+* TopBar 아이콘이 **장바구니 아이콘**으로 변경
 
-# Editing this README
+### 메뉴 선택 방식
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+* **코스 메뉴 선택** → 예약 상세 화면 이동
+* **단품 메뉴 선택** → 장바구니 담기 다이얼로그 표시
 
-## Suggestions for a good README
+### 장바구니 주문
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+* 단품 주문 가능
+* 주문 완료 시 알림 수신
 
-## Name
-Choose a self-explaining name for your project.
+### 🤖 사장님께 메뉴 추천 받기 (AI 기능)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+아래 정보를 선택 후 추천 버튼 클릭:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+* 방문 시간
+* 예산 범위
+* 선호 식재료
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+선택된 정보를 기반으로 AI가 메뉴를 추천
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+<img src="./screenshots/reservation.jpg" width="180">
+<img src="./screenshots/reservation_2.jpg" width="180">
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+<img src="./screenshots/order_single.jpg" width="180">
+<img src="./screenshots/shoppingcart.jpg" width="180">
+<img src="./screenshots/shoppingcart_2.jpg" width="180">
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+<img src="./screenshots/ai_api.jpg" width="180">
+<img src="./screenshots/ai_api_2.jpg" width="180">
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+<br>
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 📋 예약 상세 화면
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+* 각 메뉴에 포함된 **라스트 테이블 예약 내역** 확인 가능
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### 예약 방식
 
-## License
-For open source projects, say how it is licensed.
+* **일반 예약**
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+  * 날짜 / 시간 / 인원 수 선택 후 예약
+
+* **라스트 테이블 예약**
+
+  * 기존 취소 예약을 인수하는 방식
+  * ⏰ 시간, 👥 인원 수 고정
+
+* 예약 완료 시 알림 수신
+
+<img src="./screenshots/reservation_detail.jpg" width="180">
+<img src="./screenshots/reservation_detail_2.jpg" width="180">
+
+
+<br>
+
+## 🔥 라스트 테이블 화면
+
+* 할인 적용된 라스트 테이블 예약 리스트 확인
+* 아이템 클릭 시 즉시 할인된 가격으로 예약 가능
+
+<img src="./screenshots/lasttable.jpg" width="180">
+<img src="./screenshots/lasttable_2.jpg" width="180">
+<img src="./screenshots/lasttable_3.jpg" width="180">
+
+<br>
+
+## 💬 챗봇 (사장님 AI)
+
+* 코스에 포함된 메뉴 확인
+* 재료 변경 가능 여부 확인
+* 알레르기 정보 안내
+
+<img src="./screenshots/chatbot.jpg" width="180">
+<img src="./screenshots/chatbot_2.jpg" width="180">
+<img src="./screenshots/chatbot_3.jpg" width="180">
+<img src="./screenshots/chatbot_4.jpg" width="180">
+<img src="./screenshots/chatbot_5.jpg" width="180">
+<img src="./screenshots/chatbot_6.jpg" width="180">
+<img src="./screenshots/chatbot_7.jpg" width="180">
+
+<br>
+
+
+## 👤 마이 페이지
+
+* 내 정보 조회
+* 이름 변경 가능
+* 로그아웃
+
+### 내 예약 관리
+
+* 예약 내역 조회
+* 예약 취소 가능
+
+<img src="./screenshots/mypage.jpg" width="180">
+<img src="./screenshots/mypage_2.jpg" width="180">
+<img src="./screenshots/mypage_3.jpg" width="180">
+<img src="./screenshots/mypage_4.jpg" width="180">
+<img src="./screenshots/mypage_5.jpg" width="180">
+<img src="./screenshots/mypage_6.jpg" width="180">
+
+<br>
+
+## 🔔 알림 시스템
+
+* 예약 완료 시 알림
+* 단품 주문 완료 시 알림
+* 라스트 테이블 예약 인수 완료 알림
+
+<br>
+
+## 🛠 기술 스택
+
+* **Android**: Kotlin, Jetpack Compose
+* **Architecture**: Feature 기반 모듈 구조
+* **Network**: Retrofit
+* **Backend**: MyBatis
+* **External API**: Google Map API
+* **AI**: 메뉴 추천 AI, 사장님 챗봇
+
+<br>
+
+## ✨ 기대 효과
+
+* 매장의 취소 손실 최소화
+* 사용자에게 합리적인 가격의 오마카세 경험 제공
+* AI 기반 추천으로 예약 진입 장벽 감소
+
+<br>
+
+**LastTable — 취소를 기회로, 최고의 오마카세 경험을 연결하다** 🍣

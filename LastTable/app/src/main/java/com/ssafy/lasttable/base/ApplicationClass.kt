@@ -2,6 +2,9 @@ package com.ssafy.lasttable.base
 
 import android.Manifest
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import okhttp3.OkHttpClient
@@ -27,11 +30,25 @@ class ApplicationClass : Application() {
             Manifest.permission.BLUETOOTH_ADVERTISE,
             Manifest.permission.BLUETOOTH_CONNECT
         )
-    }
 
+        const val CHANNEL_ID = "lasttable_channel"
+    }
 
     override fun onCreate() {
         super.onCreate()
+
+        // 알림 채널 생성 (안드로이드 8.0 이상에서만 필요)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                "LastTable 알림",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "주문 및 예약 알림"
+            }
+            val notificationManager = getSystemService(NotificationManager::class.java)
+            notificationManager?.createNotificationChannel(channel)
+        }
 
         val okHttpClient = OkHttpClient.Builder()
             .readTimeout(5000, TimeUnit.MILLISECONDS)
@@ -47,8 +64,6 @@ class ApplicationClass : Application() {
             .addConverterFactory(GsonConverterFactory.create(gson))
             .client(okHttpClient)
             .build()
-
-
     }
 
     val gson: Gson = GsonBuilder()

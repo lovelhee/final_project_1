@@ -54,21 +54,21 @@ import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.MySpacer
+import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartViewModel
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch
 
 @Composable
-fun ReservationScreen(navController: NavController) {
-    val viewModel: ReservationViewModel = viewModel()
-    val menuList by viewModel.menuList.collectAsState()
+fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartViewModel) {
+    val rViewModel: ReservationViewModel = viewModel()
+    val menuList by rViewModel.menuList.collectAsState()
 
     var showDialog by remember { mutableStateOf(false) }
     var selectedItem by remember { mutableStateOf<Menu?>(null) }
     var quantity by remember { mutableStateOf(1) }
 
-
     LaunchedEffect(Unit) {
-        viewModel.getMenuList()
+        rViewModel.getMenuList()
     }
 
     val tabs = listOf("추천", "런치", "디너", "단품")
@@ -248,7 +248,10 @@ fun ReservationScreen(navController: NavController) {
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Button(
-                        onClick = { showDialog = false },
+                        onClick = {
+                            quantity = 1
+                            showDialog = false
+                        },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(8.dp),
                         border = BorderStroke(1.dp, MainBrown),
@@ -262,7 +265,8 @@ fun ReservationScreen(navController: NavController) {
 
                     Button(
                         onClick = {
-                            // TODO: 장바구니 추가 로직
+                            sViewModel.addItem(menu, quantity)
+                            quantity = 1
                             showDialog = false
                         },
                         modifier = Modifier.weight(1f),
@@ -296,7 +300,9 @@ fun ReservationScreen(navController: NavController) {
                         model = "${ApplicationClass.MENU_IMG_URL}${menu.img}",
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(160.dp).clip(RoundedCornerShape(8.dp)),
+                        modifier = Modifier
+                            .size(160.dp)
+                            .clip(RoundedCornerShape(8.dp)),
                         placeholder = painterResource(R.drawable.sample2),
                         error = painterResource(R.drawable.sample2)
                     )

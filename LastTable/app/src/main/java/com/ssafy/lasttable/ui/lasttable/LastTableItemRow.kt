@@ -29,7 +29,8 @@ import com.ssafy.lasttable.ui.theme.MainBrown
 @Composable
 fun LastTableItemRow(
     item: LastTableUiModel,
-    onItemClick: () -> Unit) {
+    onItemClick: () -> Unit
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

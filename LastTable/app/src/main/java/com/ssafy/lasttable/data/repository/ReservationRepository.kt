@@ -47,11 +47,11 @@ class ReservationRepository {
         }
     }
 
-    suspend fun cancelReservation(reservationId: Long, canceledAt: String): Result<Reservation> {
+    suspend fun cancelReservation(reservationId: Long, reservation: Reservation): Result<Reservation> {
         return runCatching {
             RetrofitUtil.reservationService.cancelReservation(
                 reservationId = reservationId,
-                cancelRequest = canceledAt
+                cancelRequest = reservation
             )
         }
     }

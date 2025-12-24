@@ -5,6 +5,7 @@ import com.ssafy.lasttable.data.remote.model.ClaimRequest
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.remote.model.ReservationRequest
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -42,7 +43,7 @@ interface ReservationService {
     @POST("api/reservation/{reservationId}/cancel")
     suspend fun cancelReservation(
         @Path("reservationId") reservationId: Long,
-        @Body cancelRequest: String
+        @Body cancelRequest: Reservation
     ): Reservation
 
     @POST("/api/reservation/{reservationId}/claim")
@@ -50,5 +51,13 @@ interface ReservationService {
         @Path("reservationId") reservationId: Long,
         @Body request: ClaimRequest
     ): Reservation
+
+    @GET("api/reservation/user/{userId}")
+    suspend fun getReservationsByUserId(
+        @Path("userId") userId: String
+    ): Response<List<Reservation>>
+
+    @GET("api/reservation/last-table")
+    suspend fun getLastTable(): List<Reservation>
 
 }

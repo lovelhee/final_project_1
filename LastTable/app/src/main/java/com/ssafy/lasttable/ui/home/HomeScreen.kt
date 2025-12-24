@@ -66,9 +66,9 @@ fun HomeScreen(navController: NavController) {
             EventCard(
                 itemList = listOf(
                     R.drawable.event1,
-                    R.drawable.event1,
-                    R.drawable.event1,
-                    R.drawable.event1
+                    R.drawable.event2,
+                    R.drawable.event3,
+                    R.drawable.event4
                 )
             )
         }

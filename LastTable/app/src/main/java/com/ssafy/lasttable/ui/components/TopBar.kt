@@ -2,15 +2,12 @@ package com.ssafy.lasttable.ui.components
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Badge
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -114,7 +111,6 @@ fun TopBar(navController: NavController, sViewModel: ShoppingCartViewModel) {
             }
         },
         actions = {
-            IconButton(onClick = {
             Row {
                 if (!isShoppingCart) {
                     if (!showShoppingCart) {

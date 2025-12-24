@@ -104,10 +104,9 @@ fun LastTableScreen() {
                             userId = "test",
                             onSuccess = {
                                 showConfirm = false
+                                lViewModel.loadLastTables()
                             },
-                            onError = {
-                                // TODO: Toast or Snackbar
-                            }
+                            onError = { }
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -119,7 +118,7 @@ fun LastTableScreen() {
                 ) {
                     Text("예약 확정")
                 }
-            }, // 버튼은 내부 UI에서 직접 그림
+            },
             dismissButton = {
                 Button(
                     onClick = { showConfirm = false },

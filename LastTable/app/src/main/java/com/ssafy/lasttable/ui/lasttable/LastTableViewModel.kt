@@ -1,16 +1,14 @@
 package com.ssafy.lasttable.ui.lasttable
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ssafy.lasttable.data.remote.model.LastTable
-import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.repository.LastTableRepository
-import com.ssafy.lasttable.data.repository.ReservationRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -42,6 +40,7 @@ class LastTableViewModel(
         viewModelScope.launch {
             repository.getByMenu(menuId)
                 .onSuccess { list ->
+                    Log.d(TAG, "loadLastTablesByMenu: $list")
                     _lastTables.value = list.map { it.toUiModel() }
                 }
                 .onFailure {

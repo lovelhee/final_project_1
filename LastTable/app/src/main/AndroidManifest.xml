@@ -16,6 +16,21 @@
         android:theme="@style/Theme.LastTable"
         android:windowSoftInputMode="adjustResize"
         android:usesCleartextTraffic="true">
+
+        <!-- FCM Service -->
+        <service
+            android:name=".base.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+
+        <!-- 알림 아이콘 (선택) -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/sample1" />
+
         <activity
             android:name=".LoginActivity"
             android:exported="true">

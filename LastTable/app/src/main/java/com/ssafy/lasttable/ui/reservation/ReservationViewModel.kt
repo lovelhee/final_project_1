@@ -3,6 +3,7 @@ package com.ssafy.lasttable.ui.reservation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ssafy.lasttable.data.remote.RetrofitUtil
 import com.ssafy.lasttable.data.remote.ChatRequest
 import com.ssafy.lasttable.data.remote.GmsOpenAiService
 import com.ssafy.lasttable.data.remote.Message
@@ -71,7 +72,6 @@ class ReservationViewModel(
             repository.getMenuList()
                 .onSuccess {
                     _menuList.value = it
-                    Log.d(TAG, "getMenuList: 메뉴 리스트 조회 성공 - ${it.size}개")
                 }
                 .onFailure { e ->
                     _menuList.value = emptyList()
@@ -83,7 +83,6 @@ class ReservationViewModel(
     fun fetchAvailableTimes(menuId: Long, date: String) {
         viewModelScope.launch {
             _isLoading.value = true
-            Log.d(TAG, "fetchAvailableTimes: 예약 가능 시간 조회 시작 - menuId: $menuId, date: $date")
 
             repository.getAvailableTimes(menuId, date)
                 .onSuccess { times ->
@@ -108,7 +107,6 @@ class ReservationViewModel(
     ) {
         viewModelScope.launch {
             _isLoading.value = true
-            Log.d(TAG, "createReservation: 예약 요청 시작 - $request")
 
             repository.createReservation(request)
                 .onSuccess { reservation ->
@@ -128,9 +126,6 @@ class ReservationViewModel(
                         errorMessage.contains("already reserved", ignoreCase = true) ||
                                 errorMessage.contains("이미 예약", ignoreCase = true) ->
                             "해당 시간은 이미 예약되었습니다"
-
-                        errorMessage.contains("timeout", ignoreCase = true) ->
-                            "서버 응답 시간이 초과되었습니다"
 
                         errorMessage.contains("network", ignoreCase = true) ->
                             "네트워크 연결을 확인해주세요"

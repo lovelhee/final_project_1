@@ -39,13 +39,12 @@ fun LastTableItemRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
-            model = "${ApplicationClass.SELECTION_IMG_URL}${item.menuImg}",
+            model = "${ApplicationClass.MENU_IMG_URL}${item.menuImg}",
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(80.dp)
                 .clip(RoundedCornerShape(16.dp)),
-            placeholder = painterResource(R.drawable.sample2),
             error = painterResource(R.drawable.sample2)
         )
 

@@ -41,6 +41,7 @@ import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.base.ApplicationClass
+import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.ReserveBottomBar
 import com.ssafy.lasttable.ui.lasttable.LastTableItemRow
@@ -164,7 +165,11 @@ fun MenuDetailScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         lastTables.forEach {
-                            LastTableItemRow(it, {})
+
+
+                            LastTableItemRow(
+                                item = it,
+                                onItemClick = { navController.navigate(Routes.lastTableWithId(it.reservationId)) })
                         }
                     }
                 }

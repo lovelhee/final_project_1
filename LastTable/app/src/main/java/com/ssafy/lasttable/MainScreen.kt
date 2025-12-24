@@ -16,8 +16,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,23 +39,30 @@ import com.ssafy.lasttable.ui.lasttable.LastTableScreen
 import com.ssafy.lasttable.ui.my.MyScreen
 import com.ssafy.lasttable.ui.reservation.MenuDetailScreen
 import com.ssafy.lasttable.ui.reservation.ReservationScreen
+import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartScreen
+import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartViewModel
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun MainScreen(showNfcDialog: MutableState<Boolean>) {
     val navController = rememberNavController()
-    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val context = LocalContext.current
 
+    val shoppingCartViewModel = remember {
+        ShoppingCartViewModel(context)
+    }
+
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     val isKeyboardVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
 
     Scaffold(
-        topBar = { TopBar(navController) },
+        topBar = { TopBar(navController, shoppingCartViewModel) },
         bottomBar = {
             val shouldShowBottomBar =
                 !currentRoute.orEmpty().startsWith(Routes.MENU_DETAIL) &&
-                        !(currentRoute == Routes.CHATBOT && isKeyboardVisible)
-
+                        !(currentRoute == Routes.CHATBOT && isKeyboardVisible) &&
+                        !(currentRoute == Routes.SHOPPING_CART)
 
             if (shouldShowBottomBar) {
                 BottomNavigationBar(navController)
@@ -71,6 +80,7 @@ fun MainScreen(showNfcDialog: MutableState<Boolean>) {
 
         AppNavHost(
             navController = navController,
+            shoppingCartViewModel = shoppingCartViewModel,
             modifier = Modifier.padding(adjustedPadding)
         )
 
@@ -88,7 +98,7 @@ fun MainScreen(showNfcDialog: MutableState<Boolean>) {
                 title = {
                     Text(
                         text = "매장 도착 확인",
-                        fontSize = 18.sp, // 글씨 크기 조절
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Color.Black
                     )
@@ -103,10 +113,12 @@ fun MainScreen(showNfcDialog: MutableState<Boolean>) {
     }
 }
 
+
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavHost(
     navController: NavHostController,
+    shoppingCartViewModel: ShoppingCartViewModel,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -116,7 +128,10 @@ fun AppNavHost(
     ) {
         composable(Routes.HOME) { HomeScreen(navController) }
 
-        composable(Routes.RESERVATION) { ReservationScreen(navController) }
+        // shoppingCartViewModel을 파라미터로 전달
+        composable(Routes.RESERVATION) {
+            ReservationScreen(navController, shoppingCartViewModel)
+        }
 
         composable(
             route = Routes.MENU_DETAIL + "/{menuId}",
@@ -134,7 +149,6 @@ fun AppNavHost(
             LastTableScreen(reservationId = null)
         }
 
-        // reservationId를 받는 Route
         composable(
             route = Routes.LAST_TABLE_WITH_ID,
             arguments = listOf(navArgument("reservationId") {
@@ -148,5 +162,10 @@ fun AppNavHost(
         composable(Routes.CHATBOT) { ChatbotScreen(navController) }
 
         composable(Routes.MY) { MyScreen(navController) }
+
+        // 같은 viewModel 인스턴스 전달
+        composable(Routes.SHOPPING_CART) {
+            ShoppingCartScreen(shoppingCartViewModel)
+        }
     }
 }

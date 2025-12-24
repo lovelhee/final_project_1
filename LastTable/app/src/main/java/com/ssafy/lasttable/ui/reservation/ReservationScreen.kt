@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,6 +20,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -51,6 +57,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -63,21 +70,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import coil.compose.AsyncImage
 import androidx.navigation.compose.rememberNavController
 import com.ssafy.lasttable.R
+import com.ssafy.lasttable.base.ApplicationClass
+import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.MySpacer
+import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartViewModel
 import com.ssafy.lasttable.ui.notification.SectionTitle
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch
 
 @Composable
-fun ReservationScreen(navController: NavController) {
-    val viewModel: ReservationViewModel = viewModel()
-    val menuList by viewModel.menuList.collectAsState()
+fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartViewModel) {
+    val rViewModel: ReservationViewModel = viewModel()
+    val menuList by rViewModel.menuList.collectAsState()
+
+    var showDialog by remember { mutableStateOf(false) }
+    var selectedItem by remember { mutableStateOf<Menu?>(null) }
+    var quantity by remember { mutableStateOf(1) }
 
     LaunchedEffect(Unit) {
-        viewModel.getMenuList()
+        rViewModel.getMenuList()
     }
 
     val tabs = listOf("추천", "런치", "디너", "단품")
@@ -86,6 +101,7 @@ fun ReservationScreen(navController: NavController) {
 
     var tabRowHeightPx by remember { mutableStateOf(0) }
 
+    // 이미지(0), TabRow(1) 다음부터가 섹션 헤더 (2, 3, 4, 5)
     val headerIndexes = remember { listOf(2, 3, 4, 5) }
 
     val selectedTabIndex by remember {
@@ -368,7 +384,16 @@ fun ReservationScreen(navController: NavController) {
                             filteredMenu.forEach { menu ->
                                 MenuItem(
                                     menu = menu,
-                                    onItemClick = { navController.navigate(Routes.MENU_DETAIL + "/${menu.menuId}") }
+                                    onItemClick = {
+                                        if (menu.category != "SINGLE") {
+                                            navController.navigate(Routes.MENU_DETAIL + "/${menu.menuId}")
+                                        } else {
+                                            // 장바구니에 추가할거냐구 다이얼로그 띄우기
+                                            showDialog = true
+                                            selectedItem = menu
+
+                                        }
+                                    }
                                 )
                             }
                         }
@@ -379,6 +404,140 @@ fun ReservationScreen(navController: NavController) {
                 }
             }
         }
+    }
+
+    if (showDialog && selectedItem != null) {
+        val menu = selectedItem!!
+
+        AlertDialog(
+            onDismissRequest = { showDialog = false },
+            containerColor = Color.White,
+            confirmButton = {
+
+                // 버튼 영역
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Button(
+                        onClick = {
+                            quantity = 1
+                            showDialog = false
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(8.dp),
+                        border = BorderStroke(1.dp, MainBrown),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = MainBrown
+                        )
+                    ) {
+                        Text("취소")
+                    }
+
+                    Button(
+                        onClick = {
+                            sViewModel.addItem(menu, quantity)
+                            quantity = 1
+                            showDialog = false
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MainBrown,
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Text("담기")
+                    }
+                }
+            },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    // 메뉴명
+                    Text(
+                        text = menu.name,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+                    MySpacer(10.dp)
+
+                    AsyncImage(
+                        model = "${ApplicationClass.MENU_IMG_URL}${menu.img}",
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(160.dp)
+                            .clip(RoundedCornerShape(8.dp)),
+                        placeholder = painterResource(R.drawable.sample2),
+                        error = painterResource(R.drawable.sample2)
+                    )
+
+                    Text(
+                        text = "${menu.price}원",
+                        fontSize = 14.sp,
+                        color = Color.Gray
+                    )
+
+                    Row(
+                        modifier = Modifier.padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        IconButton(
+                            onClick = { if (quantity > 1) quantity-- },
+                            colors = IconButtonDefaults.iconButtonColors(
+                                containerColor = MainBrown
+                            ),
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_minus),
+                                contentDescription = null,
+                                tint = Color.Unspecified,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        Text(
+                            text = quantity.toString(),
+                            modifier = Modifier.padding(horizontal = 20.dp),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        IconButton(
+                            onClick = { if (quantity < 10) quantity++ },
+                            colors = IconButtonDefaults.iconButtonColors(
+                                containerColor = MainBrown
+                            ),
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_add),
+                                contentDescription = null,
+                                tint = Color.Unspecified,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+
+                    // 총 금액
+                    Text(
+                        text = "총 ${menu.price * quantity}원",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MainBrown
+                    )
+                }
+            }
+        )
     }
 }
 

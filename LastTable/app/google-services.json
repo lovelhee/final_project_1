@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "79227392632",
+    "firebase_url": "https://lasttable-d3e0f-default-rtdb.firebaseio.com",
+    "project_id": "lasttable-d3e0f",
+    "storage_bucket": "lasttable-d3e0f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:79227392632:android:4500a576e3e6c75277938d",
+        "android_client_info": {
+          "package_name": "com.ssafy.lasttable"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4QBUIL6saQutPkBUCiyLygRPC6L8hZG8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

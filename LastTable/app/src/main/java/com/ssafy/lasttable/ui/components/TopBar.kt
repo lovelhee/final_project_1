@@ -55,8 +55,10 @@ fun TopBar(navController: NavController) {
                     val longitude = 127.0368945
                     val storeName = "Last Table"
 
-                    val gmmIntentUri =
-                        Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude($storeName)")
+//                    val gmmIntentUri = Uri.parse("google.navigation:q=$latitude,$longitude")
+                    val gmmIntentUri = Uri.parse(
+                        "https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude&destination_place_id=$storeName"
+                    )
                     val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri).apply {
                         setPackage("com.google.android.apps.maps")
                     }
@@ -66,7 +68,7 @@ fun TopBar(navController: NavController) {
                     } catch (e: Exception) {
                         val webIntent = Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://www.google.com/maps/search/?api=1&query=$latitude,$longitude")
+                            Uri.parse("https://www.google.com/maps/dir/?api=1&destination=$latitude,$longitude")
                         )
                         context.startActivity(webIntent)
                     }

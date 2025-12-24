@@ -37,6 +37,7 @@ import com.ssafy.lasttable.ui.lasttable.LastTableScreen
 import com.ssafy.lasttable.ui.my.MyScreen
 import com.ssafy.lasttable.ui.reservation.MenuDetailScreen
 import com.ssafy.lasttable.ui.reservation.ReservationScreen
+import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartScreen
 import com.ssafy.lasttable.ui.theme.MainBrown
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -148,5 +149,7 @@ fun AppNavHost(
         composable(Routes.CHATBOT) { ChatbotScreen(navController) }
 
         composable(Routes.MY) { MyScreen(navController) }
+
+        composable(Routes.SHOPPING_CART) { ShoppingCartScreen() }
     }
 }

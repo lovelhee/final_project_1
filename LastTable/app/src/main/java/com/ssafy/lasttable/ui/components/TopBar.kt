@@ -79,7 +79,7 @@ fun TopBar(navController: NavController, sViewModel: ShoppingCartViewModel) {
                 if (!isShoppingCart) {
                     if (!showShoppingCart) {
                         IconButton(onClick = {
-                            // 알림 버튼 클릭 이벤트
+                            navController.navigate(Routes.NOTIFICATION)
                         }) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_notification),

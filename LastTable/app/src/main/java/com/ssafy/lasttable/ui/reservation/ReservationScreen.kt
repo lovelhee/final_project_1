@@ -5,7 +5,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,23 +17,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.SliderDefaults
@@ -70,15 +62,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import coil.compose.AsyncImage
 import androidx.navigation.compose.rememberNavController
+import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartViewModel
-import com.ssafy.lasttable.ui.notification.SectionTitle
 import com.ssafy.lasttable.ui.theme.MainBrown
 import kotlinx.coroutines.launch
 
@@ -127,7 +118,7 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
         }
     }
 
-    val aiResponse by viewModel.aiRecommendation.collectAsState()
+    val aiResponse by rViewModel.aiRecommendation.collectAsState()
     var showRecommendDialog by remember { mutableStateOf(false) }
 
     var selectedMealTime by remember { mutableStateOf("상관없음") }
@@ -139,20 +130,26 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
         androidx.compose.ui.window.Dialog(
             onDismissRequest = {
                 showRecommendDialog = false
-                viewModel.clearRecommendation()
+                rViewModel.clearRecommendation()
             }
         ) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = Color.White,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp)
                 ) {
                     Text(
                         text = "사장님 AI 메뉴 추천",
-                        style = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.Bold, color = MainBrown)
+                        style = TextStyle(
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MainBrown
+                        )
                     )
                     MySpacer(16.dp)
 
@@ -162,7 +159,10 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         listOf("상관없음", "런치", "디너").forEach { time ->
-                            CompactChip(selected = selectedMealTime == time, text = time) { selectedMealTime = time }
+                            CompactChip(
+                                selected = selectedMealTime == time,
+                                text = time
+                            ) { selectedMealTime = time }
                         }
                     }
                     MySpacer(12.dp)
@@ -188,7 +188,9 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
 
                     SectionTitle("선호 식재료 (중복 선택)", small = true)
                     FlowRow(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
@@ -198,7 +200,9 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
                                 text = item,
                                 isSelected = selectedIngredients.contains(item),
                                 onCheckedChange = { isChecked ->
-                                    if (isChecked) selectedIngredients.add(item) else selectedIngredients.remove(item)
+                                    if (isChecked) selectedIngredients.add(item) else selectedIngredients.remove(
+                                        item
+                                    )
                                 }
                             )
                         }
@@ -215,7 +219,11 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
                             Text(
                                 text = aiResponse,
                                 modifier = Modifier.padding(12.dp),
-                                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFF444444))
+                                style = TextStyle(
+                                    fontSize = 13.sp,
+                                    lineHeight = 18.sp,
+                                    color = Color(0xFF444444)
+                                )
                             )
                         }
                         MySpacer(16.dp)
@@ -227,21 +235,31 @@ fun ReservationScreen(navController: NavController, sViewModel: ShoppingCartView
                     ) {
                         TextButton(
                             modifier = Modifier.weight(1f),
-                            onClick = { showRecommendDialog = false; viewModel.clearRecommendation() }
+                            onClick = {
+                                showRecommendDialog = false; rViewModel.clearRecommendation()
+                            }
                         ) {
                             Text("닫기", fontSize = 13.sp, color = Color.Gray)
                         }
                         Button(
                             modifier = Modifier.weight(1.5f),
                             onClick = {
-                                val query = "시간:$selectedMealTime, 예산:${priceRange.start.toInt()}~${priceRange.endInclusive.toInt()}, 재료:${selectedIngredients.joinToString(",")}"
-                                viewModel.askAiRecommendation(query)
+                                val query =
+                                    "시간:$selectedMealTime, 예산:${priceRange.start.toInt()}~${priceRange.endInclusive.toInt()}, 재료:${
+                                        selectedIngredients.joinToString(",")
+                                    }"
+                                rViewModel.askAiRecommendation(query)
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MainBrown),
                             contentPadding = PaddingValues(vertical = 8.dp),
                             shape = RoundedCornerShape(8.dp)
                         ) {
-                            Text("추천받기", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                "추천받기",
+                                color = Color.White,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     }
                 }
@@ -595,15 +613,5 @@ fun SmallIngredientItem(text: String, isSelected: Boolean, onCheckedChange: (Boo
                 color = if (isSelected) Color.White else Color(0xFF666666)
             )
         }
-    }
-}
-
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun ReservationScreenPreview() {
-    val navController = rememberNavController()
-
-    MaterialTheme {
-        ReservationScreen(navController = navController)
     }
 }

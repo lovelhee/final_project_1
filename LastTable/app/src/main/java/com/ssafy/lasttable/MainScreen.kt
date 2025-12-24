@@ -37,6 +37,7 @@ import com.ssafy.lasttable.ui.components.TopBar
 import com.ssafy.lasttable.ui.home.HomeScreen
 import com.ssafy.lasttable.ui.lasttable.LastTableScreen
 import com.ssafy.lasttable.ui.my.MyScreen
+import com.ssafy.lasttable.ui.notification.NotificationScreen
 import com.ssafy.lasttable.ui.reservation.MenuDetailScreen
 import com.ssafy.lasttable.ui.reservation.ReservationScreen
 import com.ssafy.lasttable.ui.shoppingcart.ShoppingCartScreen
@@ -162,6 +163,8 @@ fun AppNavHost(
         composable(Routes.CHATBOT) { ChatbotScreen(navController) }
 
         composable(Routes.MY) { MyScreen(navController) }
+
+        composable(Routes.NOTIFICATION) { NotificationScreen() }
 
         // 같은 viewModel 인스턴스 전달
         composable(Routes.SHOPPING_CART) {

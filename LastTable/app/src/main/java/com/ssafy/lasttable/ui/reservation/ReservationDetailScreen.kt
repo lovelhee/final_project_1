@@ -41,6 +41,7 @@ import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.ssafy.lasttable.R
 import com.ssafy.lasttable.base.ApplicationClass
+import com.ssafy.lasttable.data.remote.model.ReservationRequest
 import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.ReserveBottomBar
@@ -212,8 +213,8 @@ fun MenuDetailScreen(
                 selectedCount = selectedCount,
                 onConfirm = {
                     val reservedAt = "$selectedDate $selectedTime:00"
-                    val request = com.ssafy.lasttable.data.remote.model.ReservationRequest(
-                        userId = "test",
+                    val request = ReservationRequest(
+                        userId = ApplicationClass.getSavedUserId(),
                         menuId = menuId,
                         reservedAt = reservedAt,
                         depositAmount = menu.price * selectedCount,

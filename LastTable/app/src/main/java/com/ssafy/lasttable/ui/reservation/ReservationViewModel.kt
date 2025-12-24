@@ -3,6 +3,7 @@ package com.ssafy.lasttable.ui.reservation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.remote.RetrofitUtil
 import com.ssafy.lasttable.data.remote.ChatRequest
 import com.ssafy.lasttable.data.remote.GmsOpenAiService
@@ -140,7 +141,6 @@ class ReservationViewModel(
 
     fun claimReservation(
         reservationId: Long,
-        userId: String,
         onSuccess: () -> Unit,
         onError: (String) -> Unit
     ) {
@@ -148,7 +148,7 @@ class ReservationViewModel(
             try {
                 repository.claimReservation(
                     reservationId,
-                    ClaimRequest(userId)
+                    ClaimRequest(ApplicationClass.getSavedUserId())
                 )
 
                 _lastTables.value =

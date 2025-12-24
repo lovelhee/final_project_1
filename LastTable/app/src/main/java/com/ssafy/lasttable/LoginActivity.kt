@@ -100,7 +100,7 @@ class LoginActivity : ComponentActivity() {
                                     if (response.isSuccessful && response.body() != null) {
                                         val user = response.body()!!
 
-                                        // ✅ 서버에서 준 accessToken을 'jwt'라는 키로 기기에 저장합니다.
+                                        // 서버에서 준 accessToken을 'jwt'라는 키로 기기에 저장합니다.
                                         getSharedPreferences("auth", MODE_PRIVATE).edit {
                                             putString("jwt", user.accessToken)
                                             putString("userId", user.userId)

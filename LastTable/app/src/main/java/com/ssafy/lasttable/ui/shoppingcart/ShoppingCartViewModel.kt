@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.local.ShoppingCart
 import com.ssafy.lasttable.data.remote.RetrofitUtil
 import com.ssafy.lasttable.data.remote.model.Menu
@@ -34,7 +35,7 @@ class ShoppingCartViewModel(context: Context) : ViewModel() {
         loadCartFromPrefs()
     }
 
-    fun triggerOrderNotification(userId: String) {
+    fun triggerOrderNotification() {
         val items = _cartItems.value // 현재 장바구니 리스트
         if (items.isEmpty()) return
 
@@ -50,7 +51,7 @@ class ShoppingCartViewModel(context: Context) : ViewModel() {
         viewModelScope.launch {
             try {
                 val response = RetrofitUtil.fcmService.orderNotification(
-                    userId = userId,
+                    userId = ApplicationClass.getSavedUserId(),
                     orderInfo = orderInfo
                 )
                 if (response.isSuccessful) {

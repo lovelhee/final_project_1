@@ -13,4 +13,6 @@ object Routes {
     fun lastTableWithId(reservationId: Long) = "last_table/$reservationId"
 
     const val SHOPPING_CART = "shopping_cart"
+
+    const val NOTIFICATION = "notification"
 }

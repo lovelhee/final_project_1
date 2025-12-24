@@ -86,7 +86,7 @@ fun ShoppingCartScreen(
 
             Button(
                 onClick = {
-                    viewModel.triggerOrderNotification("test") // 실제 로그인이면 유저 ID 전달
+                    viewModel.triggerOrderNotification()
                     viewModel.clearCart()
                 },
                 modifier = Modifier.fillMaxWidth(),

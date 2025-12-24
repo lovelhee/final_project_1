@@ -115,7 +115,6 @@ fun LastTableScreen(
                         onClick = {
                             rViewModel.claimReservation(
                                 reservationId = it.reservationId,
-                                userId = "test",
                                 onSuccess = {
                                     showConfirm = false
                                     lViewModel.loadLastTables()

@@ -4,9 +4,13 @@ import android.Manifest
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.Context
+import android.content.SharedPreferences
 import android.os.Build
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
+import com.ssafy.lasttable.ui.notification.NotificationItem
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -22,6 +26,8 @@ class ApplicationClass : Application() {
 
         lateinit var retrofit: Retrofit
 
+        lateinit var sharedPreferences: SharedPreferences
+
         // 모든 퍼미션 관련 배열
         val requiredPermissions = arrayOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
@@ -32,10 +38,31 @@ class ApplicationClass : Application() {
         )
 
         const val CHANNEL_ID = "lasttable_channel"
+
+        /**
+         * 저장된 UserId를 가져오는 공통 메서드
+         */
+        fun getSavedUserId(): String {
+            return sharedPreferences.getString("userId", "test") ?: "test"
+        }
+
+        fun markAllAsRead(context: Context) {
+            val sharedPref = context.getSharedPreferences("fcm_history", Context.MODE_PRIVATE)
+            val gson = Gson()
+            val json = sharedPref.getString("notifications", "[]") ?: "[]"
+            val typeToken = object : TypeToken<MutableList<NotificationItem>>() {}.type
+            val list: MutableList<NotificationItem> = gson.fromJson(json, typeToken) ?: mutableListOf()
+
+            // 모든 알림의 isNew를 false로 변경
+            list.forEach { it.isNew = false }
+            sharedPref.edit().putString("notifications", gson.toJson(list)).apply()
+        }
     }
 
     override fun onCreate() {
         super.onCreate()
+
+        sharedPreferences = getSharedPreferences("auth", MODE_PRIVATE)
 
         // 알림 채널 생성 (안드로이드 8.0 이상에서만 필요)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

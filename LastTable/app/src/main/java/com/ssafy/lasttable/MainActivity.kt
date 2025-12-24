@@ -9,13 +9,12 @@ import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import android.net.Uri
-import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.app.ActivityCompat
 import com.google.firebase.messaging.FirebaseMessaging
+import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.remote.FcmTokenRequest
 import com.ssafy.lasttable.data.remote.RetrofitUtil
 import kotlinx.coroutines.CoroutineScope
@@ -46,7 +45,7 @@ class MainActivity : ComponentActivity() {
         }
 
         // FCM 토큰 가져오기
-        getFCMToken("test")
+        getFCMToken(ApplicationClass.getSavedUserId())
 
         setContent {
             MaterialTheme {
@@ -109,6 +108,7 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun requestNotificationPermission() {
         ActivityCompat.requestPermissions(

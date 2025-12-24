@@ -78,7 +78,7 @@ fun LastTableScreen(
 
         // 상단 배너
         Image(
-            painter = painterResource(R.drawable.sample4),
+            painter = painterResource(R.drawable.banner),
             contentDescription = null,
             modifier = Modifier
                 .fillMaxWidth(),

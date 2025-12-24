@@ -107,14 +107,17 @@ fun LastTableScreen(
     }
 
     if (showConfirm) {
-        selectedItem?.let {
+        selectedItem?.let { item ->
+            val discountRate = calculateDiscount(item.reservedAt)
+            val finalPrice = item.depositAmount * (100 - discountRate) / 100
+
             AlertDialog(
                 onDismissRequest = { showConfirm = false },
                 confirmButton = {
                     Button(
                         onClick = {
                             rViewModel.claimReservation(
-                                reservationId = it.reservationId,
+                                item = item,
                                 onSuccess = {
                                     showConfirm = false
                                     lViewModel.loadLastTables()
@@ -194,7 +197,7 @@ fun LastTableScreen(
 
                         ReservationInfoRow(
                             label = "인원",
-                            value = "${item.peopleText}명"
+                            value = item.peopleText
                         )
 
                         MySpacer(16.dp)
@@ -205,9 +208,20 @@ fun LastTableScreen(
 
                         ReservationInfoRow(
                             label = "결제 금액",
-                            value = "${String.format("%,d", item.menuPrice)}원",
-                            valueColor = MainBrown,
+                            // 할인가와 할인율을 같이 보여주면 더 좋숭!
+                            value = "${String.format("%,d", finalPrice)}원 ($discountRate% 할인)",
+                            valueColor = Color.Red, // 강조!
                             valueFontWeight = FontWeight.Bold
+                        )
+
+                        // 원가에 취소선 그어서 보여주고 싶다면 아래처럼 추가 가능
+                        Text(
+                            text = "기존 금액: ${String.format("%,d", item.depositAmount)}원",
+                            fontSize = 12.sp,
+                            color = Color.Gray,
+                            style = androidx.compose.ui.text.TextStyle(
+                                textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough
+                            )
                         )
                     }
                 }

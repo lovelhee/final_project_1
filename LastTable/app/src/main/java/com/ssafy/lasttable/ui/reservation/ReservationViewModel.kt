@@ -3,6 +3,9 @@ package com.ssafy.lasttable.ui.reservation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ssafy.lasttable.data.remote.ChatRequest
+import com.ssafy.lasttable.data.remote.GmsOpenAiService
+import com.ssafy.lasttable.data.remote.Message
 import com.ssafy.lasttable.data.remote.model.ClaimRequest
 import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.data.remote.model.Reservation
@@ -12,6 +15,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
 
 private const val TAG = "ReservationViewModel_싸피"
 
@@ -37,6 +42,15 @@ class ReservationViewModel(
     private val _lastTables = MutableStateFlow<List<Reservation>>(emptyList())
     val lastTables: StateFlow<List<Reservation>> = _lastTables
 
+    private val _aiRecommendation = MutableStateFlow("")
+    val aiRecommendation = _aiRecommendation.asStateFlow()
+
+    private val GMS_KEY = "S14P02DE01-be0cf9a0-40fd-41b4-a4ea-f9f9898eab56"
+    private val gmsRetrofit = Retrofit.Builder()
+        .baseUrl("https://gms.ssafy.io/")
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+    private val gmsService = gmsRetrofit.create(GmsOpenAiService::class.java)
 
     fun getMenu(id: Long) {
         viewModelScope.launch {
@@ -110,7 +124,6 @@ class ReservationViewModel(
                     val errorMessage = e.message ?: "알 수 없는 오류가 발생했습니다"
                     Log.e(TAG, "createReservation: 예약 실패 - $errorMessage", e)
 
-                    // 에러 메시지 파싱하여 사용자 친화적으로 변환
                     val userMessage = when {
                         errorMessage.contains("already reserved", ignoreCase = true) ||
                                 errorMessage.contains("이미 예약", ignoreCase = true) ->
@@ -143,7 +156,6 @@ class ReservationViewModel(
                     ClaimRequest(userId)
                 )
 
-                // 성공 시 리스트에서 제거
                 _lastTables.value =
                     _lastTables.value.filterNot { it.reservationId == reservationId }
 
@@ -153,6 +165,50 @@ class ReservationViewModel(
                 onError(e.message ?: "예약에 실패했습니다")
             }
         }
+    }
+
+    fun askAiRecommendation(userQuery: String) {
+        viewModelScope.launch {
+            _aiRecommendation.value = "사장님이 메뉴판을 살펴보는 중입니다..."
+
+            val menuContext = """
+            [메뉴 정보]
+            1. 런치 A(5만): 광어, 참치, 연어, 방어, 새우
+            2. 런치 B(6만): 참다랑어, 전복, 연어2, 광어, 새우
+            3. 런치 C(5.5만): 광어, 참치, 연어, 새우, 장어
+            4. 디너 A(8만): 참다랑어2, 연어1, 광어1, 방어1, 가리비1, 새우2
+            5. 디너 B(8.5만): 광어2, 연어1, 새우2, 장어1
+            6. 디너 C(10만): 참다랑어2, 연어2, 장어1, 전복1, 가리비2
+            7. 디너 D(9.5만): 참다랑어3, 연어2, 광어2, 전복1, 장어2
+            8. 셰프추천코스(9만): 참다랑어2, 연어2, 새우2, 전복1
+            9. 특별오마카세(12만): 참다랑어3, 연어3, 전복2, 가리비1, 새우2
+            10. 단품: 장어덮밥(2.8만), 연어초밥(2.1만), 참치(1.5만), 광어(1.3만), 새우(1.2만)
+        """.trimIndent()
+
+            val messages = listOf(
+                Message(
+                    "system",
+                    "너는 일식집 사장님이야. 마크다운 언어 말고 일반 텍스트로만 말하고 인사나 서론 없이 바로 [추천 메뉴명 / 가격]과 [선택 이유 한 문장]만 답변해줘. 메뉴는 제공된 리스트에서만 골라야 해. \n데이터: $menuContext"
+                ),
+                Message("user", "조건: $userQuery")
+            )
+
+            try {
+                val response = gmsService.getRecommendation(
+                    auth = "Bearer $GMS_KEY",
+                    request = ChatRequest(messages = messages)
+                )
+                _aiRecommendation.value =
+                    response.choices.firstOrNull()?.message?.content ?: "추천 메뉴를 찾지 못했습니다."
+            } catch (e: Exception) {
+                _aiRecommendation.value = "사장님이 잠시 자리를 비우셨네요. 다시 시도해주세요."
+                Log.e(TAG, "AI 호출 실패", e)
+            }
+        }
+    }
+
+    fun clearRecommendation() {
+        _aiRecommendation.value = ""
     }
 }
 

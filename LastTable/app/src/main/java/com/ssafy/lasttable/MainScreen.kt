@@ -115,7 +115,9 @@ fun AppNavHost(
         modifier = modifier.background(Color.White)
     ) {
         composable(Routes.HOME) { HomeScreen(navController) }
+
         composable(Routes.RESERVATION) { ReservationScreen(navController) }
+
         composable(
             route = Routes.MENU_DETAIL + "/{menuId}",
             arguments = listOf(navArgument("menuId") {
@@ -127,8 +129,24 @@ fun AppNavHost(
                 MenuDetailScreen(navController = navController, menuId = menuId)
             }
         }
-        composable(Routes.LAST_TABLE) { LastTableScreen() }
+
+        composable(Routes.LAST_TABLE) {
+            LastTableScreen(reservationId = null)
+        }
+
+        // reservationId를 받는 Route
+        composable(
+            route = Routes.LAST_TABLE_WITH_ID,
+            arguments = listOf(navArgument("reservationId") {
+                type = NavType.LongType
+            })
+        ) { backStackEntry ->
+            val reservationId = backStackEntry.arguments?.getLong("reservationId")
+            LastTableScreen(reservationId = reservationId)
+        }
+
         composable(Routes.CHATBOT) { ChatbotScreen(navController) }
+
         composable(Routes.MY) { MyScreen(navController) }
     }
 }

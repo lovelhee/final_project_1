@@ -42,18 +42,32 @@ import com.ssafy.lasttable.ui.theme.MainBrown
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun LastTableScreen() {
-
+fun LastTableScreen(
+    reservationId: Long? = null,
+) {
     val lViewModel: LastTableViewModel = viewModel()
     val rViewModel: ReservationViewModel = viewModel()
+
     val list by lViewModel.lastTables.collectAsState()
+    val lastTable by lViewModel.lastTable.collectAsState()
 
     var showConfirm by remember { mutableStateOf(false) }
     var selectedItem by remember { mutableStateOf<LastTableUiModel?>(null) }
 
-
-    LaunchedEffect(Unit) {
+    LaunchedEffect(reservationId) {
         lViewModel.loadLastTables()
+
+        if (reservationId != null) {
+            lViewModel.loadLastTablesById(reservationId)
+        }
+    }
+
+    // 단건 조회 완료 시 자동 다이얼로그
+    LaunchedEffect(lastTable) {
+        if (lastTable.reservationId > 0) {
+            selectedItem = lastTable
+            showConfirm = true
+        }
     }
 
     Column(
@@ -92,113 +106,113 @@ fun LastTableScreen() {
         }
     }
 
-    if (showConfirm && selectedItem != null) {
-        val item = selectedItem!!
-        AlertDialog(
-            onDismissRequest = { showConfirm = false },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        rViewModel.claimReservation(
-                            reservationId = item.reservationId,
-                            userId = "test",
-                            onSuccess = {
-                                showConfirm = false
-                            },
-                            onError = {
-                                // TODO: Toast or Snackbar
-                            }
-                        )
-                    },
-                    shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MainBrown,
-                        contentColor = Color.White
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("예약 확정")
-                }
-            }, // 버튼은 내부 UI에서 직접 그림
-            dismissButton = {
-                Button(
-                    onClick = { showConfirm = false },
-                    border = BorderStroke(1.dp, MainBrown.copy(0.3f)),
-                    shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                        contentColor = MainBrown
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("취소")
-                }
-            },
-            containerColor = Color.White,
-            text = {
-                val item = selectedItem!!
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Color.White)
-                        .padding(horizontal = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-
-                    Text(
-                        text = "예약 정보 확인",
-                        style = androidx.compose.ui.text.TextStyle(
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MainBrown
+    if (showConfirm) {
+        selectedItem?.let {
+            AlertDialog(
+                onDismissRequest = { showConfirm = false },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            rViewModel.claimReservation(
+                                reservationId = it.reservationId,
+                                userId = "test",
+                                onSuccess = {
+                                    showConfirm = false
+                                    lViewModel.loadLastTables()
+                                },
+                                onError = { }
+                            )
+                        },
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MainBrown,
+                            contentColor = Color.White
                         ),
-                        modifier = Modifier.padding(bottom = 30.dp)
-                    )
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("예약 확정")
+                    }
+                },
+                dismissButton = {
+                    Button(
+                        onClick = { showConfirm = false },
+                        border = BorderStroke(1.dp, MainBrown.copy(0.3f)),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color.White,
+                            contentColor = MainBrown
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("취소")
+                    }
+                },
+                containerColor = Color.White,
+                text = {
+                    val item = selectedItem!!
 
-                    ReservationInfoRow(
-                        label = "메뉴",
-                        value = item.menuName
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color.White)
+                            .padding(horizontal = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
 
-                    MySpacer(16.dp)
-                    HorizontalDivider(
-                        modifier = Modifier.padding(bottom = 16.dp),
-                        color = MainBrown.copy(alpha = 0.1f)
-                    )
+                        Text(
+                            text = "예약 정보 확인",
+                            style = androidx.compose.ui.text.TextStyle(
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MainBrown
+                            ),
+                            modifier = Modifier.padding(bottom = 30.dp)
+                        )
 
-                    ReservationInfoRow(
-                        label = "날짜",
-                        value = item.dateText
-                    )
+                        ReservationInfoRow(
+                            label = "메뉴",
+                            value = item.menuName
+                        )
 
-                    MySpacer(16.dp)
-                    HorizontalDivider(
-                        modifier = Modifier.padding(bottom = 16.dp),
-                        color = MainBrown.copy(alpha = 0.1f)
-                    )
+                        MySpacer(16.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(bottom = 16.dp),
+                            color = MainBrown.copy(alpha = 0.1f)
+                        )
+
+                        ReservationInfoRow(
+                            label = "날짜",
+                            value = item.dateText
+                        )
+
+                        MySpacer(16.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(bottom = 16.dp),
+                            color = MainBrown.copy(alpha = 0.1f)
+                        )
 
 
-                    ReservationInfoRow(
-                        label = "인원",
-                        value = "${item.peopleText}명"
-                    )
+                        ReservationInfoRow(
+                            label = "인원",
+                            value = "${item.peopleText}명"
+                        )
 
-                    MySpacer(16.dp)
-                    HorizontalDivider(
-                        modifier = Modifier.padding(bottom = 16.dp),
-                        color = MainBrown.copy(alpha = 0.1f)
-                    )
+                        MySpacer(16.dp)
+                        HorizontalDivider(
+                            modifier = Modifier.padding(bottom = 16.dp),
+                            color = MainBrown.copy(alpha = 0.1f)
+                        )
 
-                    ReservationInfoRow(
-                        label = "결제 금액",
-                        value = "${String.format("%,d", item.menuPrice)}원",
-                        valueColor = MainBrown,
-                        valueFontWeight = FontWeight.Bold
-                    )
+                        ReservationInfoRow(
+                            label = "결제 금액",
+                            value = "${String.format("%,d", item.menuPrice)}원",
+                            valueColor = MainBrown,
+                            valueFontWeight = FontWeight.Bold
+                        )
+                    }
                 }
-            }
-        )
+            )
+        }
     }
 }

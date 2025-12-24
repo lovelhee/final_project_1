@@ -19,4 +19,10 @@ interface LastTableService {
     suspend fun getLastTablesByUser(
         @Path("userId") userId: String
     ): List<LastTable>
+
+    // 유저 ID로
+    @GET("api/lasttable/{reservationId}")
+    suspend fun getLastTablesById(
+        @Path("reservationId") reservationId: Long
+    ): LastTable
 }

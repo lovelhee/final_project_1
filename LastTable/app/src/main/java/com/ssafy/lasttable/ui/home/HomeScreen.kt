@@ -35,8 +35,8 @@ import com.ssafy.lasttable.navigation.Routes
 import com.ssafy.lasttable.ui.components.EventCard
 import com.ssafy.lasttable.ui.components.MySpacer
 import com.ssafy.lasttable.ui.components.TodaySelectionRow
-import com.ssafy.lasttable.ui.lasttable.LastTableViewModel
 import com.ssafy.lasttable.ui.lasttable.LastTableItemRow
+import com.ssafy.lasttable.ui.lasttable.LastTableViewModel
 import com.ssafy.lasttable.ui.theme.LightGray
 import com.ssafy.lasttable.ui.theme.MainBrown
 
@@ -115,16 +115,18 @@ fun HomeScreen(navController: NavController) {
                     modifier = Modifier.padding(vertical = 18.dp)
                 )
 
-                // Last Table 내역...
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                 ) {
-                    lastTables
-                        .take(3)
-                        .forEach { item ->
-                            LastTableItemRow(item) { }
-                        }
+                    lastTables.take(3).forEach { item ->
+                        LastTableItemRow(
+                            item = item,
+                            onItemClick = {
+                                navController.navigate(Routes.lastTableWithId(item.reservationId))
+                            }
+                        )
+                    }
                 }
 
                 Button(

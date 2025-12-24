@@ -211,7 +211,7 @@ fun MenuDetailScreen(
                         userId = "test",
                         menuId = menuId,
                         reservedAt = reservedAt,
-                        depositAmount = menu.price,
+                        depositAmount = menu.price * selectedCount,
                         peopleCount = selectedCount
                     )
 

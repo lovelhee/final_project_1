@@ -80,7 +80,7 @@ fun ReservationConfirmSheet(
 
         ReservationInfoRow(
             label = "결제 금액",
-            value = "${String.format("%,d", menu.price)}원",
+            value = "${String.format("%,d", menu.price*selectedCount)}원",
             valueColor = MainBrown,
             valueFontWeight = FontWeight.Bold
         )

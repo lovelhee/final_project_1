@@ -6,15 +6,21 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import android.net.Uri
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
 
 class MainActivity : ComponentActivity() {
-
     private val showNfcDialog = mutableStateOf(false)
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        com.ssafy.lasttable.utils.Helper.initialize(applicationContext) { msg ->
+            android.util.Log.d("MainActivity_AI", "사전 로딩 결과: $msg")
+        }
 
         checkNfcIntent(intent)
 
@@ -35,12 +41,11 @@ class MainActivity : ComponentActivity() {
 
     private fun checkNfcIntent(intent: Intent?) {
         if (NfcAdapter.ACTION_NDEF_DISCOVERED == intent?.action) {
-            // URI 스키마 확인 (선택 사항)
             val data: Uri? = intent.data
             if (data?.scheme == "lasttable" && data.host == "arrival") {
                 showNfcDialog.value = true
+
             } else {
-                // 일반 텍스트 태그일 경우 기존처럼 처리
                 showNfcDialog.value = true
             }
         }

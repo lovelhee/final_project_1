@@ -13,6 +13,8 @@ import com.ssafy.lasttable.data.remote.model.Menu
 import com.ssafy.lasttable.data.remote.model.Reservation
 import com.ssafy.lasttable.data.remote.model.ReservationRequest
 import com.ssafy.lasttable.data.repository.ReservationRepository
+import com.ssafy.lasttable.ui.lasttable.LastTableUiModel
+import com.ssafy.lasttable.ui.lasttable.calculateDiscount
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -139,22 +141,36 @@ class ReservationViewModel(
         }
     }
 
+    // ReservationViewModel.kt 내부
     fun claimReservation(
-        reservationId: Long,
+        item: LastTableUiModel,
         onSuccess: () -> Unit,
         onError: (String) -> Unit
     ) {
         viewModelScope.launch {
             try {
+                // 1. 클라이언트에서 현재 시간 기준 할인율 확정
+                val discountRate = calculateDiscount(item.reservedAt)
+
+                // 2. 최종 결제(예약) 금액 계산 (정가 -> 할인가)
+                val finalPrice = item.depositAmount * (100 - discountRate) / 100
+
+                // 3. Repository 호출 (할인된 금액 포함)
                 repository.claimReservation(
-                    reservationId,
-                    ClaimRequest(ApplicationClass.getSavedUserId())
-                )
-
-                _lastTables.value =
-                    _lastTables.value.filterNot { it.reservationId == reservationId }
-
-                onSuccess()
+                    item.reservationId,
+                    ClaimRequest(
+                        userId = ApplicationClass.getSavedUserId(),
+                        depositAmount = finalPrice
+                    )
+                ).onSuccess {
+                    // 4. 성공 시 로컬 리스트에서 제거 (변수명 수정: item.reservationId)
+                    _lastTables.value = _lastTables.value.filterNot {
+                        it.reservationId == item.reservationId
+                    }
+                    onSuccess()
+                }.onFailure { e ->
+                    onError(e.message ?: "예약 처리 중 오류가 발생했습니다")
+                }
 
             } catch (e: Exception) {
                 onError(e.message ?: "예약에 실패했습니다")

@@ -47,7 +47,10 @@ class ReservationRepository {
         }
     }
 
-    suspend fun cancelReservation(reservationId: Long, reservation: Reservation): Result<Reservation> {
+    suspend fun cancelReservation(
+        reservationId: Long,
+        reservation: Reservation
+    ): Result<Reservation> {
         return runCatching {
             RetrofitUtil.reservationService.cancelReservation(
                 reservationId = reservationId,
@@ -56,16 +59,15 @@ class ReservationRepository {
         }
     }
 
+    // ReservationRepository.kt
     suspend fun claimReservation(
         reservationId: Long,
-        request: ClaimRequest
+        request: ClaimRequest // 이미 할인된 금액이 담긴 request
     ): Result<Reservation> =
         runCatching {
             RetrofitUtil.reservationService.claimReservation(
                 reservationId,
-                ClaimRequest(
-                    userId = request.userId,
-                )
+                request
             )
         }
 }

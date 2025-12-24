@@ -80,12 +80,13 @@ fun LastTable.toUiModel(): LastTableUiModel {
         menuDescription = menuDescription,
         menuImg = menuImg,
         menuPrice = menuPrice,
+        depositAmount = depositAmount,
+        reservedAt = reservedAt,
         dDayText = if (dDay >= 0) "D-$dDay" else "마감",
         dateText = reservedDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")),
         timeText = reservedDateTime.format(DateTimeFormatter.ofPattern("HH:mm")),
-        peopleText = "${peopleCount}"
+        peopleText = "${peopleCount}명"
     )
-
 }
 
 
@@ -95,6 +96,8 @@ data class LastTableUiModel(
     val menuDescription: String,
     val menuImg: String,
     val menuPrice: Int,
+    val depositAmount: Int,
+    val reservedAt: String,
     val dDayText: String,     // "D-2"
     val dateText: String,     // "2024-12-25"
     val timeText: String,     // "11:30"
@@ -106,10 +109,11 @@ data class LastTableUiModel(
         menuDescription = "",
         menuImg = "",
         menuPrice = 0,
+        depositAmount = 0,
+        reservedAt = "",
         dDayText = "",
         dateText = "",
         timeText = "",
         peopleText = ""
     )
-
 }

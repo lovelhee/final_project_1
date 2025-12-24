@@ -24,6 +24,9 @@ class LastTableViewModel(
     private val _lastTables = MutableStateFlow<List<LastTableUiModel>>(emptyList())
     val lastTables: StateFlow<List<LastTableUiModel>> = _lastTables
 
+    private val _lastTable = MutableStateFlow(LastTableUiModel())
+    val lastTable: StateFlow<LastTableUiModel> = _lastTable
+
     fun loadLastTables() {
         viewModelScope.launch {
             repository.getAll()
@@ -45,6 +48,19 @@ class LastTableViewModel(
                 }
                 .onFailure {
                     _lastTables.value = emptyList()
+                }
+        }
+    }
+
+    fun loadLastTablesById(reservationId: Long) {
+        viewModelScope.launch {
+            repository.getById(reservationId)
+                .onSuccess {
+                    Log.d(TAG, "loadLastTablesById: $it")
+                    _lastTable.value = it.toUiModel()
+                }
+                .onFailure {
+                    _lastTable.value = LastTableUiModel()
                 }
         }
     }
@@ -83,4 +99,17 @@ data class LastTableUiModel(
     val dateText: String,     // "2024-12-25"
     val timeText: String,     // "11:30"
     val peopleText: String    // "3명"
-)
+) {
+    constructor() : this(
+        reservationId = -1,
+        menuName = "",
+        menuDescription = "",
+        menuImg = "",
+        menuPrice = 0,
+        dDayText = "",
+        dateText = "",
+        timeText = "",
+        peopleText = ""
+    )
+
+}

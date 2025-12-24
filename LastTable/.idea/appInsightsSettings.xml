@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.ssafy.lasttable" />
+                  <option name="mobileSdkAppId" value="1:79227392632:android:4500a576e3e6c75277938d" />
+                  <option name="projectId" value="lasttable-d3e0f" />
+                  <option name="projectNumber" value="79227392632" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

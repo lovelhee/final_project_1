@@ -16,5 +16,6 @@ class RetrofitUtil {
         val reservationService: ReservationService = retrofit.create(ReservationService::class.java)
         val userService: UserService = retrofit.create(UserService::class.java)
         val lastTableService: LastTableService = retrofit.create(LastTableService::class.java)
+        val fcmService: FcmService = retrofit.create(FcmService::class.java)
     }
 }

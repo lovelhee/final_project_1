@@ -1,39 +1,68 @@
 package com.ssafy.lasttable.ui.notification
 
+import android.content.Context
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+import com.ssafy.lasttable.base.ApplicationClass
 
 data class NotificationItem(
     val id: Int,
     val type: String,
     val content: String,
     val time: String,
-    val isNew: Boolean
+    val timestamp: Long,
+    var isNew: Boolean
 )
 
 @Composable
 fun NotificationScreen() {
-    val notifications = listOf(
-        NotificationItem(1, "예약 확정", "예약이 확정되었습니다.", "3시간 전", true),
-        NotificationItem(2, "예약 취소", "예약이 취소되었습니다.", "3시간 전", true),
-        NotificationItem(3, "예약 확정", "예약이 확정되었습니다.", "5시간 전", false),
-        NotificationItem(4, "예약 취소", "예약이 취소되었습니다.", "5시간 전", false)
-    )
+    val context = LocalContext.current
+
+    // SharedPreferences에서 데이터 로드
+    val notifications = remember {
+        val sharedPref = context.getSharedPreferences("fcm_history", Context.MODE_PRIVATE)
+        val json = sharedPref.getString("notifications", "[]")
+        val typeToken = object : TypeToken<List<NotificationItem>>() {}.type
+        Gson().fromJson<List<NotificationItem>>(json, typeToken) ?: emptyList()
+    }
+
+    // 화면이 소멸될 때(나갈 때) 실행되는 효과
+    DisposableEffect(Unit) {
+        onDispose {
+            ApplicationClass.markAllAsRead(context)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -47,21 +76,31 @@ fun NotificationScreen() {
             modifier = Modifier.padding(16.dp)
         )
 
-        LazyColumn {
-            item {
-                SectionTitle("새로운 알림")
+        if (notifications.isEmpty()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("알림 내역이 없습니다.")
             }
-            items(notifications.filter { it.isNew }) { notification ->
-                NotificationRow(notification)
-            }
+        } else {
+            LazyColumn {
+                // 새로운 알림 (오늘 받은 알림 등 기준 설정 가능)
+                val newNotifications = notifications.filter { it.isNew }
+                if (newNotifications.isNotEmpty()) {
+                    item { SectionTitle("새로운 알림") }
+                    items(newNotifications) { notification ->
+                        NotificationRow(notification)
+                    }
+                }
 
-            item { Spacer(modifier = Modifier.height(24.dp)) }
+                item { Spacer(modifier = Modifier.height(24.dp)) }
 
-            item {
-                SectionTitle("지난 알림")
-            }
-            items(notifications.filter { !it.isNew }) { notification ->
-                NotificationRow(notification)
+                // 지난 알림
+                val oldNotifications = notifications.filter { !it.isNew }
+                if (oldNotifications.isNotEmpty()) {
+                    item { SectionTitle("지난 알림") }
+                    items(oldNotifications) { notification ->
+                        NotificationRow(notification)
+                    }
+                }
             }
         }
     }
@@ -89,7 +128,7 @@ fun NotificationRow(notification: NotificationItem) {
         verticalAlignment = Alignment.Top
     ) {
         Icon(
-            imageVector = if (notification.type.contains("확정")) Icons.Default.Check else Icons.Default.Close,
+            imageVector = if (notification.type.contains("확정")) Icons.Default.Check else Icons.Default.Favorite,
             contentDescription = null,
             modifier = Modifier.size(20.dp),
             tint = Color(0xFF4E342E)

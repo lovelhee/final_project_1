@@ -19,4 +19,7 @@ class LastTableRepository {
 
     suspend fun getByUser(userId: String): Result<List<LastTable>> =
         runCatching { service.getLastTablesByUser(userId) }
+
+    suspend fun getById(reservationId: Long): Result<LastTable> =
+        runCatching { service.getLastTablesById(reservationId) }
 }

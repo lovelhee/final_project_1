@@ -230,3 +230,11 @@ LastTable은 취소 시점에 따라 합리적인 할인율을 적용해 새로�
 <br>
 
 **LastTable — 취소를 기회로, 최고의 오마카세 경험을 연결하다** 🍣
+
+## 로컬 설정
+
+`LastTable/local.properties`에 SSAFY GMS 키를 추가한 뒤 빌드합니다.
+
+```properties
+GMS_KEY=발급받은_GMS_키
+```

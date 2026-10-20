@@ -3,6 +3,7 @@ package com.ssafy.lasttable.ui.reservation
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ssafy.lasttable.BuildConfig
 import com.ssafy.lasttable.base.ApplicationClass
 import com.ssafy.lasttable.data.remote.RetrofitUtil
 import com.ssafy.lasttable.data.remote.ChatRequest
@@ -49,7 +50,7 @@ class ReservationViewModel(
     private val _aiRecommendation = MutableStateFlow("")
     val aiRecommendation = _aiRecommendation.asStateFlow()
 
-    private val GMS_KEY = "S14P02DE01-be0cf9a0-40fd-41b4-a4ea-f9f9898eab56"
+    private val GMS_KEY = BuildConfig.GMS_KEY
     private val gmsRetrofit = Retrofit.Builder()
         .baseUrl("https://gms.ssafy.io/")
         .addConverterFactory(GsonConverterFactory.create())
